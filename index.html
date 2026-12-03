@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The 1941 Project, by College Towns">
-<meta property="og:title" content="Officially Old?">
+<meta property="og:title" content="Closer to World War II?">
 <meta property="og:description" content="Is your birthday, or your favorite movie, closer to the end of WWII or to today? Find out.">
 <meta property="og:url" content="https://1941project.collegetowns.org/">
 <meta property="og:image" content="https://1941project.collegetowns.org/og-image.png">
@@ -18,11 +18,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Officially Old? A drill-sergeant inspector poster reading Spotted! One Old Maggot.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Officially Old?">
+<meta name="twitter:title" content="Closer to World War II?">
 <meta name="twitter:description" content="Is your birthday, or your favorite movie, closer to the end of WWII or to today? Find out.">
 <meta name="twitter:image" content="https://1941project.collegetowns.org/og-image.png">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Officially Old?</title>
+<title>Closer to World War II?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700&family=IBM+Plex+Mono:wght@400;600&family=Stardos+Stencil:wght@700&display=swap">
 <style>
@@ -192,8 +192,8 @@ figure { margin: 0; }
 
 <main class="wrap">
   <header class="mast">
-    <div class="form-no">Age inspection by <a href="https://collegetowns.org" target="_blank" rel="noopener">College Towns</a></div>
-    <h1>Officially Old?</h1>
+    <div class="form-no">A counter by <a href="https://collegetowns.org" target="_blank" rel="noopener">College Towns</a></div>
+    <h1>Closer to World War II?</h1>
     <p class="lede" id="lede">Enter your year or date of birth. We measure whether you were born closer to the end of World War II or to today.</p>
   </header>
 
@@ -219,7 +219,7 @@ figure { margin: 0; }
         <input id="when" type="text" placeholder="1981 or 8/1/1981" autocomplete="off">
       </div>
     </div>
-    <button type="submit" id="go">Report in</button>
+    <button type="submit" id="go">Check it</button>
   </form>
   <div class="chips" id="chips" hidden>
     <span>Try</span>
@@ -284,11 +284,10 @@ figure { margin: 0; }
   var START = WAR_START; // the bar begins in 1941
 
   var QUIPS = [
-    "On your feet, you old maggot! The war was practically in your lifetime!",
-    "Drop and give me twenty, grandpa! Then give me twenty more for the hip!",
-    "You call that a birth year, you wrinkled old maggot? Stand up straight!",
-    "Pick up that cane and march, you antique! I've seen fossils with better posture!",
-    "Did you ration sugar, you old maggot? Because you look like you invented it!"
+    "Welcome to the club. Early-bird dinner is at 4:30.",
+    "Your knees saw this coming.",
+    "It happens to all of us. Even MTV.",
+    "Nobody is judging. Okay, a little."
   ];
 
   function todayUTC() {
@@ -332,7 +331,7 @@ figure { margin: 0; }
   document.getElementById("l-mid").textContent = "Halfway " + new Date(mid).getUTCFullYear();
   document.getElementById("l-now").textContent = "Today";
   document.getElementById("tl-note").textContent =
-    "Born 1941 to V-J Day? You were born in the war, soldier. Born before " + fmtDate(mid) + "? You are closer to the war. After? Closer to today.";
+    "Born 1941 to V-J Day? That is the war years. Born before " + fmtDate(mid) + "? You are closer to the war. After? Closer to today.";
 
   var INK = "#23271c", CREAM = "#f3e8c4", SKIN = "#d9a679", BRIM = "#6b5a30", RED = "#b3261e", GOLD = "#e0a91f", NAVY = "#1f3a5f", WOOD = "#7a4a24";
   var PAL = {
@@ -867,10 +866,7 @@ figure { margin: 0; }
   ];
 
   var YQUIPS = [
-    "Go play. The war stories can wait.",
-    "Come back when you have some gray hair.",
-    "Finish your juice, kid. History will still be here.",
-    "Nothing to inspect here. Carry on, junior."
+    "Closer to today than to the end of WWII. Enjoy this time while it lasts."
   ];
 
   var lastY = -1;
@@ -1220,31 +1216,31 @@ figure { margin: 0; }
       html =
         '<figure class="poster-wrap">' + keepSvg(warPosterSVG()) +
         '<figcaption>Original illustration in the style of 1940s posters. Reload for a new one.</figcaption></figure>' +
-        '<div class="verdict"><span class="stamp">In the war</span>' +
-        '<h2>Born in the war, soldier.</h2><p>' + pick(WQUIPS) + '</p>' + math + SHARE_BTN + '</div>';
+        '<div class="verdict"><span class="stamp">During the war years</span>' +
+        '<h2>During the war years.</h2><p>' + pick(WQUIPS) + '</p>' + math + SHARE_BTN + '</div>';
     } else if (r.closerToWar) {
       var q = QUIPS[Math.floor(Math.random() * QUIPS.length)];
       html =
         '<figure class="poster-wrap">' + keepSvg(posterSVG()) +
         '<figcaption>Original illustration in the style of 1940s posters. Reload for a new one.</figcaption></figure>' +
         '<div class="verdict"><span class="stamp">Closer to the war</span>' +
-        '<h2>You are old.</h2><p>' + q + '</p>' + math + SHARE_BTN + '</div>';
+        '<h2>Officially old.</h2><p>' + q + '</p><p>Only young at heart.</p>' + math + SHARE_BTN + '</div>';
     } else {
       var yq = YQUIPS[Math.floor(Math.random() * YQUIPS.length)];
       html =
         '<figure class="poster-wrap">' + keepSvg(youngPosterSVG()) +
         '<figcaption>Original illustration. Reload for a new one.</figcaption></figure>' +
         '<div class="verdict"><span class="stamp young">Closer to today</span>' +
-        '<h2>Sorry, young whippersnapper.</h2>' +
+        '<h2>Still young.</h2>' +
         '<p>' + yq + '</p>' + math + SHARE_BTN + '</div>';
     }
     last = {
       war: r.closerToWar,
-      stamp: r.inWar ? "In the war" : r.closerToWar ? "Closer to the war" : "Closer to today",
-      head: r.inWar ? "Born in the war, soldier." : r.closerToWar ? "You are old." : "Sorry, young whippersnapper.",
+      stamp: r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today",
+      head: r.inWar ? "During the war years." : r.closerToWar ? "Officially old." : "Still young.",
       sub: r.inWar ? "Born in " + new Date(birthMs).getUTCFullYear() + ", during WWII." : "Born in " + new Date(birthMs).getUTCFullYear() + ", closer to " + (r.closerToWar ? "the end of WWII than to today." : "today than to the end of WWII."),
       dist: distLine(r),
-      cta: "Officially old?"
+      cta: "Check yours:"
     };
     document.getElementById("result").innerHTML = html;
 
@@ -1281,13 +1277,15 @@ figure { margin: 0; }
     return { ms: ms, prec: d ? "day" : mo ? "month" : "year", y: y, mo: mo };
   }
 
+  function vjAge() {
+    var d = new Date(), a = d.getFullYear() - 1945;
+    if (d.getMonth() < 8 || (d.getMonth() === 8 && d.getDate() < 2)) a--;
+    return a;
+  }
   var WQUIPS = [
-    "Welcome to the world, recruit! Somebody forgot to mention there was a war on.",
-    "You showed up while the whole planet was at war, soldier. Stand tall!",
-    "You arrived on the war's watch, recruit. That makes you practically a veteran!",
-    "Fall in, soldier! You were issued to the world before the war was over."
+    "Born between 1941 and V-J Day. Someone born on V-J Day is " + vjAge() + " now."
   ];
-  var WAR_IN_HEADS = ["That's in the war, soldier.", "In the thick of it, soldier."];
+  var WAR_IN_HEADS = ["During the war years."];
   var WAR_HEADS = ["Plot twist.", "Brace yourself.", "Time flies."];
   var NOW_HEADS = ["Not that old.", "Still fresh.", "Relax, it is modern."];
 
@@ -1305,12 +1303,12 @@ figure { margin: 0; }
     var html =
       '<figure class="poster-wrap">' + keepSvg(r.inWar ? warPosterSVG() : thingPosterSVG(r.closerToWar)) +
       '<figcaption>Original illustration. Reload for a new one.</figcaption></figure>' +
-      '<div class="verdict"><span class="stamp' + (r.closerToWar ? '' : ' young') + '">' + (r.inWar ? "In the war" : r.closerToWar ? "Closer to the war" : "Closer to today") + '</span>' +
+      '<div class="verdict"><span class="stamp' + (r.closerToWar ? '' : ' young') + '">' + (r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today") + '</span>' +
       '<h2>' + headTxt + '</h2>' +
-      '<p>' + (r.inWar ? subject + ' happened during the war, between 1941 and V-J Day. Fall in, soldier!' : subject + ' is closer to ' + (r.closerToWar ? 'the end of WWII than to today.' : 'today than to the end of WWII.')) + '</p>' + math + SHARE_BTN + '</div>';
+      '<p>' + (r.inWar ? subject + ' happened between 1941 and V-J Day. V-J Day was ' + vjAge() + ' years ago.' : subject + ' is closer to ' + (r.closerToWar ? 'the end of WWII than to today.' : 'today than to the end of WWII. Enjoy this time while it lasts.')) + '</p>' + math + SHARE_BTN + '</div>';
     last = {
       war: r.closerToWar,
-      stamp: r.inWar ? "In the war" : r.closerToWar ? "Closer to the war" : "Closer to today",
+      stamp: r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today",
       head: headTxt,
       sub: r.inWar ? (name ? name + " (" + year + ")" : "That date") + " happened during WWII." : (name ? name + " (" + year + ")" : "That date") + " is closer to " + (r.closerToWar ? "the end of WWII than to today." : "today than to the end of WWII."),
       dist: distLine(r),
@@ -1324,10 +1322,10 @@ figure { margin: 0; }
 
   var mode = "person";
   var COPY = {
-    person: { lede: "Enter your year or date of birth. We measure whether you were born closer to the end of World War II or to today.", btn: "Report in",
-              note: "Born 1941 to V-J Day? You were born in the war, soldier. Born before " + fmtDate(mid) + "? You are closer to the war. After? Closer to today." },
+    person: { lede: "Enter your year or date of birth. We measure whether you were born closer to the end of World War II or to today.", btn: "Check it",
+              note: "Born 1941 to V-J Day? That is the war years. Born before " + fmtDate(mid) + "? You are closer to the war. After? Closer to today." },
     thing:  { lede: "Enter the year or date something happened. We measure whether it landed closer to the end of World War II or to today.", btn: "Check it",
-              note: "Anything from 1941 to V-J Day is in the war, soldier. Before " + fmtDate(mid) + " is closer to the war. After is closer to today." }
+              note: "Anything from 1941 to V-J Day falls in the war years. Before " + fmtDate(mid) + " is closer to the war. After is closer to today." }
   };
   function setMode(m) {
     mode = m;
@@ -1358,13 +1356,13 @@ figure { margin: 0; }
 
   function renderOut(who) {
     var msg = who === "person"
-      ? "Born before 1941? That is way too far back for this outfit. Pick a new date."
-      : "Anything before 1941 is out of my timeline. Pick a new date, pal.";
+      ? "Born before 1941? This counter starts in 1941. Pick a later date."
+      : "This counter starts in 1941. Pick a later date.";
     $("result").innerHTML =
       '<figure class="poster-wrap">' + buildScene(OUT_SCENE) +
       '<figcaption>Original illustration. Try a date from 1941 on.</figcaption></figure>' +
-      '<div class="verdict"><span class="stamp">Out of bounds</span>' +
-      '<h2>Out of my timeline.</h2><p>' + msg + '</p></div>';
+      '<div class="verdict"><span class="stamp">Out of range</span>' +
+      '<h2>Before my records begin.</h2><p>' + msg + '</p></div>';
     last = null;
     $("you").hidden = true;
   }
@@ -1450,10 +1448,10 @@ figure { margin: 0; }
       g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(28, 28, W - 56, H - 56);
       g.textBaseline = "alphabetic"; g.textAlign = "left";
       g.fillStyle = INKC;
-      fitFont(g, "OFFICIALLY OLD?", 700, DISPLAY, 64, W - 128);
-      g.fillText("OFFICIALLY OLD?", 64, 122);
+      fitFont(g, "CLOSER TO WORLD WAR II?", 700, DISPLAY, 64, W - 128);
+      g.fillText("CLOSER TO WORLD WAR II?", 64, 122);
       g.fillStyle = MUTED; g.font = "600 24px " + MONO;
-      g.fillText("AGE INSPECTION BY COLLEGE TOWNS", 64, 164);
+      g.fillText("A COUNTER BY COLLEGE TOWNS", 64, 164);
       var pw = 570, ph = 760, px = (W - pw) / 2, py = 190;
       g.drawImage(img, px, py, pw, ph);
       g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(px, py, pw, ph);
