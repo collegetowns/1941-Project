@@ -16,17 +16,17 @@
 <meta property="og:image" content="https://1941project.collegetowns.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Officially Old? A drill-sergeant inspector poster reading Spotted! One Old Maggot.">
+<meta property="og:image:alt" content="A timeline running from 1941 through the end of World War II to today, marking the halfway point between the two.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Closer to World War II?">
 <meta name="twitter:description" content="Is your birthday, or your favorite movie, closer to the end of WWII or to today? Find out.">
 <meta name="twitter:image" content="https://1941project.collegetowns.org/og-image.png">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.cap{font-family:var(--font-body);font-size:1rem;color:var(--ink);letter-spacing:.02em}.verdict p.credit{font-family:var(--font-mono);font-size:0.7rem;line-height:1.4;color:var(--muted)}</style>
 <title>Closer to World War II?</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700&family=IBM+Plex+Mono:wght@400;600&family=Stardos+Stencil:wght@700&display=swap">
 <style>
-/* Layout: a single-column field-inspection form. Stencil header, typed-form body, result card that swaps between a drill-sergeant poster and a short brush-off. */
+/* Layout: a single-column field-inspection form. Stencil header, typed-form body, one result card holding stamp, verdict, archival image and credit. */
 :root {
   --paper: #ece6d2;
   --card: #f6f1e0;
@@ -139,7 +139,15 @@ input::placeholder { color: var(--muted); opacity: 0.7; }
 .more:hover, .more:active { transform: none; box-shadow: none; background: none; }
 .more:hover svg { filter: drop-shadow(4px 4px 0 var(--ink)); }
 .more:active svg { filter: drop-shadow(1px 1px 0 var(--ink)); }
-@media (max-width: 40rem) { .more, .more svg { width: 40px; height: 58px; } }
+@media (max-width: 44rem) {
+  .more { left: auto; right: max(10px, env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 50%;
+    background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .more svg { width: 17px; height: 25px; filter: none; }
+  .more:hover, .more:active { background: var(--mustard); box-shadow: 3px 3px 0 var(--ink); }
+  .more:active { box-shadow: 1px 1px 0 var(--ink); }
+  .more:hover svg, .more:active svg { filter: none; }
+}
 .more:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .more svg { animation: nudge 1.4s ease-in-out infinite; }
@@ -174,8 +182,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--mustard); o
 .verdict p { margin: 0; }
 .math { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 0.7rem; display: grid; gap: 0.2rem; }
 .math b { color: var(--ink); font-weight: 600; }
-.poster { width: 100%; max-width: 22rem; height: auto; border: 2px solid var(--ink); align-self: center; background: var(--poster-bg); }
-.poster-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+.poster { width: 100%; max-width: 22rem; height: auto; border: 2px solid var(--ink); align-self: center; background: var(--card); }
+.poster-wrap { display: flex; flex-direction: column; gap: 0.4rem; margin-block: 0.15rem; }
+.verdict .poster { max-width: 100%; }
 .poster-wrap figcaption { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-align: center; }
 figure { margin: 0; }
 .again { align-self: flex-start; }
@@ -190,6 +199,8 @@ figure { margin: 0; }
 }
 </style>
 
+</head>
+<body>
 <main class="wrap">
   <header class="mast">
     <div class="form-no">A counter by <a href="https://collegetowns.org" target="_blank" rel="noopener">College Towns</a></div>
@@ -223,10 +234,11 @@ figure { margin: 0; }
   </form>
   <div class="chips" id="chips" hidden>
     <span>Try</span>
-    <button type="button" class="chip" data-name="MTV" data-when="1981">MTV · 1981</button>
+    <button type="button" class="chip" data-name="The Model T" data-when="1908">The Model T · 1908</button>
+    <button type="button" class="chip" data-name="Casablanca" data-when="1942">Casablanca · 1942</button>
     <button type="button" class="chip" data-name="Star Wars" data-when="1977">Star Wars · 1977</button>
+    <button type="button" class="chip" data-name="MTV" data-when="1981">MTV · 1981</button>
     <button type="button" class="chip" data-name="Back to the Future" data-when="1985">Back to the Future · 1985</button>
-    <button type="button" class="chip" data-name="Titanic" data-when="1997">Titanic · 1997</button>
     <button type="button" class="chip" data-name="The first iPhone" data-when="2007">The first iPhone · 2007</button>
   </div>
   <p class="err" id="err" role="alert"></p>
@@ -263,7 +275,7 @@ figure { margin: 0; }
     <p class="hint" id="ov-hint">On a phone, press and hold the image to save it. On a computer, use Download or right-click the image.</p>
     <div class="actions">
       <button type="button" class="share" id="ov-share" hidden>Share</button>
-      <a class="btnlink" id="ov-dl" download="are-you-officially-old.png" href="#">Download image</a>
+      <a class="btnlink" id="ov-dl" download="closer-to-world-war-ii.png" href="#">Download image</a>
       <button type="button" class="chip" id="ov-copy">Copy caption</button>
       <button type="button" class="chip" id="ov-close">Close</button>
     </div>
@@ -282,13 +294,6 @@ figure { margin: 0; }
   var DAY = 86400000;
   var WAR_START = Date.UTC(1941, 0, 1); // the war window the tool covers: 1941 up to V-J Day
   var START = WAR_START; // the bar begins in 1941
-
-  var QUIPS = [
-    "Welcome to the club. Early-bird dinner is at 4:30.",
-    "Your knees saw this coming.",
-    "It happens to all of us. Even MTV.",
-    "Nobody is judging. Okay, a little."
-  ];
 
   function todayUTC() {
     var d = new Date();
@@ -333,874 +338,67 @@ figure { margin: 0; }
   document.getElementById("tl-note").textContent =
     "Born 1941 to V-J Day? That is the war years. Born before " + fmtDate(mid) + "? You are closer to the war. After? Closer to today.";
 
-  var INK = "#23271c", CREAM = "#f3e8c4", SKIN = "#d9a679", BRIM = "#6b5a30", RED = "#b3261e", GOLD = "#e0a91f", NAVY = "#1f3a5f", WOOD = "#7a4a24";
-  var PAL = {
-    red:     { bg: "#b3261e", ray: "#c8382d", coat: "#4a5230" },
-    navy:    { bg: "#1f3a5f", ray: "#2b4c7a", coat: "#6b7440" },
-    mustard: { bg: "#d9a21b", ray: "#e8b83a", coat: "#4a5230" },
-    olive:   { bg: "#4a5230", ray: "#5b6639", coat: "#2a2e20" },
-    char:    { bg: "#2b2f24", ray: "#3a3f30", coat: "#4a5230" }
+  var POOL = [{"t": "Loose Lips Might Sink Ships", "w": 640, "h": 811, "f": "img/war-01.jpg"}, {"t": "SCRAP", "w": 640, "h": 834, "f": "img/war-02.jpg"}, {"t": "War Traffic Must Come First", "w": 640, "h": 799, "f": "img/war-03.jpg"}, {"t": "We Clear the Way: The Corps of Engineers", "w": 640, "h": 853, "f": "img/war-04.jpg"}, {"t": "All Soldiers Can’t Be in the Infantry—But", "w": 640, "h": 917, "f": "img/war-05.jpg"}, {"t": "The Greatest Team in the World (Army Air Forces)", "w": 640, "h": 938, "f": "img/war-06.jpg"}, {"t": "Keep ’Em Flying Is Our Battle Cry", "w": 640, "h": 952, "f": "img/war-07.jpg"}, {"t": "Dish It Out with the Navy", "w": 640, "h": 928, "f": "img/war-08.jpg"}];
+  var QMAP = {
+    "Loose Lips Might Sink Ships": "Loose lips gave away your age.",
+    "SCRAP": "Time to scrap the idea that you are young.",
+    "War Traffic Must Come First": "The years keep rolling by, and you are on board.",
+    "We Clear the Way: The Corps of Engineers": "The years cleared the way. Welcome to old age.",
+    "All Soldiers Can\u2019t Be in the Infantry\u2014But": "Everyone advances. You have advanced into old age.",
+    "The Greatest Team in the World (Army Air Forces)": "Time flies, and so did your years.",
+    "Keep \u2019Em Flying Is Our Battle Cry": "Keep \u2019em flying? The years did that for you.",
+    "Dish It Out with the Navy": "Time dishes it out, and you have taken it well."
   };
-
-  function star(cx, cy, r) {
-    var pts = [];
-    for (var i = 0; i < 10; i++) {
-      var ang = -Math.PI / 2 + i * Math.PI / 5;
-      var rad = i % 2 ? r * 0.4 : r;
-      pts.push((cx + rad * Math.cos(ang)).toFixed(1) + "," + (cy + rad * Math.sin(ang)).toFixed(1));
-    }
-    return '<polygon points="' + pts.join(" ") + '"/>';
-  }
-
-  var BD = {
-    rays: function (p) {
-      var s = "";
-      for (var i = 0; i < 16; i++) {
-        s += '<path d="M150 190 L-60 -10 L-10 -80 Z" fill="' + p.ray + '" transform="rotate(' + (i * 22.5) + ' 150 190)"/>';
-      }
-      return s;
-    },
-    stripes: function (p) {
-      var s = "";
-      for (var i = -4; i < 10; i++) {
-        s += '<path d="M' + (i * 50) + ' 0 L' + (i * 50 + 25) + ' 0 L' + (i * 50 - 125) + ' 400 L' + (i * 50 - 150) + ' 400 Z" fill="' + p.ray + '"/>';
-      }
-      return s;
-    },
-    stars: function (p) {
-      var pos = [[40, 112], [260, 118], [62, 240], [246, 236], [150, 84], [30, 320], [272, 320]];
-      var s = '<g fill="' + p.ray + '">';
-      pos.forEach(function (q) { s += star(q[0], q[1], 17); });
-      return s + "</g>";
-    },
-    search: function () {
-      return '<path d="M20 400 L112 0 L196 0 Z" fill="' + CREAM + '" opacity="0.16"/>' +
-             '<path d="M290 400 L104 0 L188 0 Z" fill="' + CREAM + '" opacity="0.12"/>';
-    },
-    dots: function (p) {
-      return '<defs><pattern id="hd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3.4" fill="' + p.ray + '"/></pattern></defs>' +
-             '<rect width="300" height="400" fill="url(#hd)"/>';
-    },
-    checker: function (p) {
-      return '<defs><pattern id="ck" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="' + p.ray + '"/><rect x="30" y="30" width="30" height="30" fill="' + p.ray + '"/></pattern></defs>' +
-             '<rect width="300" height="400" fill="url(#ck)"/>';
-    },
-    bunting: function (p) {
-      var s = '<path d="M0 74 Q150 100 300 74" stroke="' + INK + '" stroke-width="3" fill="none"/>';
-      for (var i = 0; i < 8; i++) {
-        var x = i * 38 + 2;
-        var y = 74 + Math.sin((x + 19) / 300 * Math.PI) * 17;
-        s += '<path d="M' + x + ' ' + (y - 1).toFixed(1) + ' L' + (x + 34) + ' ' + (y - 1).toFixed(1) + ' L' + (x + 17) + ' ' + (y + 34).toFixed(1) + ' Z" fill="' + (i % 2 ? p.ray : CREAM) + '" stroke="' + INK + '" stroke-width="2"/>';
-      }
-      return s;
-    },
-    horizon: function (p) {
-      return '<circle cx="150" cy="300" r="130" fill="' + p.ray + '"/>' +
-             '<rect y="300" width="300" height="100" fill="#000" opacity="0.22"/>' +
-             '<path d="M0 300 H300 M0 316 H300 M0 336 H300" stroke="' + INK + '" stroke-width="2" opacity="0.5"/>';
-    }
-  };
-
-  function base(coat) {
-    return '<path d="M30 400 L52 305 Q150 262 248 305 L270 400 Z" fill="' + coat + '"/>' +
-           '<path d="M120 300 L150 340 L180 300 L172 262 L128 262 Z" fill="' + SKIN + '"/>' +
-           '<path d="M130 318 L150 400 L170 318 L150 336 Z" fill="' + CREAM + '" opacity="0.9"/>';
-  }
-
-  var MOUTH = {
-    shout: '<path d="M128 246 Q150 232 172 246 Q150 276 128 246 Z" fill="' + INK + '"/><rect x="138" y="244" width="24" height="5" fill="' + CREAM + '"/>',
-    flat: '<path d="M130 250 L170 250" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>',
-    grit: '<rect x="128" y="242" width="44" height="14" rx="4" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/><path d="M139 242 V256 M150 242 V256 M161 242 V256" stroke="' + INK + '" stroke-width="2"/>'
-  };
-
-  function head(mouth) {
-    return '<ellipse cx="150" cy="205" rx="44" ry="54" fill="' + SKIN + '"/>' +
-      '<path d="M108 168 Q150 152 192 168" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      '<path d="M122 200 L140 207" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<path d="M178 200 L160 207" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<circle cx="131" cy="212" r="4" fill="' + INK + '"/><circle cx="169" cy="212" r="4" fill="' + INK + '"/>' +
-      MOUTH[mouth] +
-      '<ellipse cx="150" cy="158" rx="82" ry="14" fill="' + BRIM + '"/>' +
-      '<path d="M104 156 Q106 108 150 98 Q194 108 196 156 Q150 168 104 156 Z" fill="' + BRIM + '"/>' +
-      '<path d="M104 150 Q150 164 196 150 L196 158 Q150 172 104 158 Z" fill="' + INK + '" opacity="0.55"/>';
-  }
-
-  var PROPS = {
-    point: function (c) {
-      return '<path d="M232 330 L246 262 L270 268 L262 336 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/>' +
-             '<path d="M252 262 L206 222 Q198 214 206 208 Q214 204 220 210 L268 252 Z" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    },
-    megaphone: function () {
-      return '<path d="M134 240 L58 210 L48 286 L134 258 Z" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="4"/>' +
-             '<rect x="128" y="238" width="14" height="24" rx="4" fill="' + INK + '"/>' +
-             '<path d="M30 220 Q20 248 30 276 M16 210 Q2 248 16 290" stroke="' + CREAM + '" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-             '<ellipse cx="186" cy="320" rx="16" ry="12" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    },
-    clip: function () {
-      return '<g transform="rotate(-7 220 305)">' +
-             '<rect x="172" y="268" width="92" height="76" fill="#8a6a3a" stroke="' + INK + '" stroke-width="3"/>' +
-             '<rect x="180" y="282" width="76" height="56" fill="' + CREAM + '"/>' +
-             '<rect x="200" y="262" width="36" height="14" fill="#b9b28f" stroke="' + INK + '" stroke-width="2"/>' +
-             '<path d="M188 296 L193 301 L201 291 M188 312 L193 317 L201 307 M188 328 L193 333 L201 323" stroke="' + RED + '" stroke-width="3" fill="none"/>' +
-             '<path d="M208 297 H248 M208 313 H248 M208 329 H248" stroke="' + INK + '" stroke-width="3"/>' +
-             '</g>' +
-             '<ellipse cx="174" cy="318" rx="12" ry="18" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    },
-    whistle: function () {
-      return '<path d="M142 250 Q96 296 124 332" stroke="' + RED + '" stroke-width="4" fill="none"/>' +
-             '<rect x="140" y="240" width="34" height="14" rx="6" fill="#c9c3a0" stroke="' + INK + '" stroke-width="3"/>' +
-             '<circle cx="180" cy="248" r="11" fill="#c9c3a0" stroke="' + INK + '" stroke-width="3"/>' +
-             '<path d="M204 232 L222 222 M206 248 L228 248 M204 264 L222 274" stroke="' + CREAM + '" stroke-width="4" stroke-linecap="round"/>';
-    },
-    salute: function (c) {
-      return '<path d="M236 336 L270 322 L228 214 L204 224 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<path d="M196 178 L234 170 L242 196 L206 210 Z" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="3"/>';
-    },
-    magnifier: function () {
-      return '<path d="M196 232 L252 306" stroke="#3b3320" stroke-width="12" stroke-linecap="round"/>' +
-             '<circle cx="172" cy="206" r="34" fill="' + CREAM + '" fill-opacity="0.35" stroke="#3b3320" stroke-width="8"/>' +
-             '<ellipse cx="172" cy="208" rx="16" ry="12" fill="#fff"/><circle cx="172" cy="208" r="7" fill="' + INK + '"/>' +
-             '<circle cx="248" cy="302" r="15" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    },
-    stopwatch: function () {
-      return '<circle cx="224" cy="304" r="32" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<rect x="216" y="262" width="16" height="8" fill="' + INK + '"/>' +
-             '<path d="M224 304 L224 282" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
-             '<path d="M224 304 L240 314" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
-             '<path d="M224 276 V280 M224 328 V332 M196 304 H200 M248 304 H252" stroke="' + INK + '" stroke-width="3"/>' +
-             '<circle cx="224" cy="304" r="4" fill="' + INK + '"/>' +
-             '<ellipse cx="188" cy="322" rx="14" ry="11" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    },
-    arms: function () {
-      return '<g stroke="' + INK + '" stroke-width="3">' +
-             '<path d="M58 300 L240 318 L236 338 L54 320 Z" fill="#5e6840"/>' +
-             '<path d="M242 300 L60 318 L64 338 L246 320 Z" fill="#6f7a4c"/></g>' +
-             '<circle cx="240" cy="328" r="14" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>' +
-             '<circle cx="60" cy="328" r="14" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    }
-  };
-
-  function serg(fig, mouth) {
-    return function (p) { return base(p.coat) + head(mouth) + PROPS[fig](p.coat); };
-  }
-
-  function cane() {
-    return '<path d="M70 306 L215 122 Q232 98 214 84 Q196 74 186 96" stroke="#6b4a24" stroke-width="12" fill="none" stroke-linecap="round"/>';
-  }
-  var OBJ = {
-    canes: function () {
-      return cane() + '<g transform="translate(300 0) scale(-1 1)">' + cane() + '</g>' +
-             '<g fill="' + GOLD + '" stroke="' + INK + '" stroke-width="3">' + star(150, 214, 36) + '</g>';
-    },
-    hourglass: function () {
-      return '<rect x="84" y="98" width="132" height="14" fill="' + WOOD + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<rect x="84" y="298" width="132" height="14" fill="' + WOOD + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<path d="M100 112 L200 112 L160 205 L200 298 L100 298 L140 205 Z" fill="' + CREAM + '" fill-opacity="0.25" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
-             '<path d="M126 112 L174 112 L158 138 L142 138 Z" fill="' + GOLD + '"/>' +
-             '<path d="M104 298 L196 298 L172 258 L128 258 Z" fill="' + GOLD + '"/>' +
-             '<path d="M150 140 V258" stroke="' + GOLD + '" stroke-width="3"/>';
-    },
-    calendar: function () {
-      var g = "";
-      for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) {
-        g += '<rect x="' + (76 + c * 25) + '" y="' + (240 + r * 18) + '" width="19" height="12" fill="none" stroke="' + INK + '" stroke-width="1.5"/>';
-      }
-      return '<rect x="62" y="96" width="176" height="212" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<rect x="62" y="96" width="176" height="40" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<circle cx="100" cy="96" r="6" fill="' + INK + '"/><circle cx="150" cy="96" r="6" fill="' + INK + '"/><circle cx="200" cy="96" r="6" fill="' + INK + '"/>' +
-             '<text x="150" y="124" text-anchor="middle" style="font-family:var(--font-display)" font-size="22" fill="' + CREAM + '">SEPTEMBER</text>' +
-             '<text x="150" y="212" text-anchor="middle" style="font-family:var(--font-display)" font-size="66" fill="' + INK + '">1945</text>' + g +
-             '<g transform="rotate(-14 150 266)"><rect x="70" y="244" width="160" height="44" fill="none" stroke="' + RED + '" stroke-width="5"/>' +
-             '<text x="150" y="276" text-anchor="middle" style="font-family:var(--font-display)" font-size="32" fill="' + RED + '">EXPIRED</text></g>';
-    },
-    bomber: function () {
-      return '<g fill="' + CREAM + '" opacity="0.5"><ellipse cx="60" cy="110" rx="34" ry="12"/><ellipse cx="236" cy="268" rx="40" ry="13"/><ellipse cx="84" cy="284" rx="26" ry="9"/></g>' +
-             '<g fill="#14170f" stroke="' + INK + '" stroke-width="2">' +
-             '<path d="M222 186 L262 136 L274 136 L254 192 Z"/>' +
-             '<path d="M118 194 L158 244 L190 244 L160 194 Z"/>' +
-             '<ellipse cx="150" cy="190" rx="94" ry="18"/>' +
-             '<path d="M130 184 L170 134 L196 134 L176 184 Z"/></g>' +
-             '<ellipse cx="116" cy="180" rx="22" ry="9" fill="' + CREAM + '"/>' +
-             '<ellipse cx="54" cy="190" rx="5" ry="30" fill="' + CREAM + '" opacity="0.6"/>' +
-             '<path d="M236 214 H292 M246 228 H292 M256 242 H292" stroke="' + CREAM + '" stroke-width="3" stroke-linecap="round" opacity="0.7"/>';
-    },
-    radio: function () {
-      var grill = "";
-      for (var i = 1; i <= 4; i++) grill += '<circle cx="112" cy="214" r="' + (i * 10) + '" fill="none" stroke="#8a6a3a" stroke-width="2"/>';
-      return '<path d="M104 126 Q150 92 196 126 M122 142 Q150 120 178 142" stroke="' + CREAM + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-             '<rect x="52" y="150" width="196" height="150" rx="18" fill="' + WOOD + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<circle cx="112" cy="214" r="44" fill="#3b2a14" stroke="' + INK + '" stroke-width="3"/>' + grill +
-             '<rect x="170" y="172" width="64" height="36" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<path d="M180 178 V202 M196 178 V202 M212 178 V202" stroke="' + INK + '" stroke-width="1.5"/><path d="M188 204 L214 178" stroke="' + RED + '" stroke-width="3"/>' +
-             '<circle cx="190" cy="240" r="13" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<circle cx="222" cy="240" r="13" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<rect x="70" y="300" width="14" height="14" fill="' + INK + '"/><rect x="216" y="300" width="14" height="14" fill="' + INK + '"/>';
-    },
-    ration: function () {
-      var g = "";
-      for (var r = 0; r < 2; r++) for (var c = 0; c < 4; c++) {
-        g += '<rect x="' + (110 + c * 28) + '" y="' + (222 + r * 30) + '" width="24" height="26" fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-dasharray="3 2"/>';
-      }
-      return '<g transform="rotate(-6 150 210)"><rect x="76" y="96" width="156" height="220" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<rect x="76" y="96" width="20" height="220" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<text x="168" y="148" text-anchor="middle" style="font-family:var(--font-display)" font-size="32" fill="' + INK + '" textLength="112" lengthAdjust="spacingAndGlyphs">RATION</text>' +
-             '<text x="168" y="186" text-anchor="middle" style="font-family:var(--font-display)" font-size="32" fill="' + INK + '" textLength="84" lengthAdjust="spacingAndGlyphs">BOOK</text>' + g +
-             '<path d="M112 226 L132 244 M132 226 L112 244" stroke="' + RED + '" stroke-width="4"/>' +
-             '<g fill="' + RED + '">' + star(206, 158, 10) + '</g></g>';
-    },
-    medal: function () {
-      return '<path d="M104 80 L146 190 L174 190 L132 80 Z" fill="' + RED + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<path d="M196 80 L154 190 L126 190 L168 80 Z" fill="' + NAVY + '" stroke="' + INK + '" stroke-width="3"/>' +
-             '<circle cx="150" cy="238" r="64" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="5"/>' +
-             '<circle cx="150" cy="238" r="48" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
-             '<g fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3">' + star(150, 240, 38) + '</g>';
-    },
-    chair: function () {
-      return '<rect x="86" y="206" width="124" height="14" fill="' + GOLD + '" opacity="0.9"/>' +
-             '<g transform="translate(0 -22)" stroke="' + CREAM + '" stroke-width="9" stroke-linecap="round" fill="none">' +
-             '<path d="M112 110 L126 250 M144 110 L156 250 M176 110 L186 250"/>' +
-             '<path d="M104 112 L190 112"/>' +
-             '<path d="M118 250 L214 250"/>' +
-             '<path d="M176 200 L222 200 L226 250"/>' +
-             '<path d="M126 250 L124 330 M214 250 L222 330"/>' +
-             '<path d="M70 336 Q160 366 258 330"/></g>';
-    }
-  };
-
-  var SCENES = [
-    { pal: "red",     bd: "rays",    art: serg("point", "shout"),        top: "YOU THERE!",     bottom: "FALL IN, OLD MAGGOT!" },
-    { pal: "navy",    bd: "stripes", art: serg("point", "grit"),         top: "LISTEN UP!",     bottom: "YOU ARE OLD, MAGGOT!" },
-    { pal: "mustard", bd: "stripes", art: serg("megaphone", "flat"),     top: "ATTENTION!",     bottom: "OLD MAGGOT ON DECK!" },
-    { pal: "char",    bd: "search",  art: serg("megaphone", "flat"),     top: "ROLL CALL!",     bottom: "WAKE UP, GRANDPA!" },
-    { pal: "olive",   bd: "dots",    art: serg("clip", "grit"),          top: "INSPECTION",     bottom: "WRINKLES: CONFIRMED" },
-    { pal: "red",     bd: "checker", art: serg("clip", "flat"),          top: "FORM 45-OLD",    bottom: "AGE: ANTIQUE. PASS." },
-    { pal: "navy",    bd: "stars",   art: serg("whistle", "flat"),       top: "TWEET TWEET!",   bottom: "RETIREMENT STARTS NOW" },
-    { pal: "olive",   bd: "rays",    art: serg("salute", "grit"),        top: "AT EASE!",       bottom: "YOU EARNED THE CHAIR." },
-    { pal: "red",     bd: "bunting", art: serg("salute", "flat"),        top: "SALUTE!",        bottom: "FOR YOUR GRAY HAIR" },
-    { pal: "mustard", bd: "dots",    art: serg("magnifier", "grit"),     top: "SPOTTED!",       bottom: "ONE OLD MAGGOT" },
-    { pal: "char",    bd: "horizon", art: serg("stopwatch", "grit"),     top: "TIME CHECK!",    bottom: "YOU'RE WAY PAST DUE" },
-    { pal: "red",     bd: "stripes", art: serg("arms", "grit"),          top: "UNIMPRESSED!",   bottom: "1945 CALLED, MAGGOT" },
-    { pal: "navy",    bd: "rays",    art: OBJ.canes,                     top: "CANES UP!",      bottom: "OLD-TIMER BRIGADE" },
-    { pal: "olive",   bd: "stripes", art: OBJ.hourglass,                 top: "TIME'S UP!",     bottom: "YOUR SAND IS DOWN" },
-    { pal: "mustard", bd: "checker", art: OBJ.calendar,                  top: "CHECK DATE!",    bottom: "YOU ARE EXPIRED" },
-    { pal: "navy",    bd: "search",  art: OBJ.bomber,                    top: "INCOMING!",      bottom: "SOUNDS LIKE YOUR ERA" },
-    { pal: "red",     bd: "dots",    art: OBJ.radio,                     top: "NEWS FLASH!",    bottom: "YOU ARE OLD" },
-    { pal: "olive",   bd: "bunting", art: OBJ.ration,                    top: "RATION BOOK",    bottom: "ONE NAP PER DAY" },
-    { pal: "red",     bd: "stars",   art: OBJ.medal,                     top: "MEDAL OF AGE",   bottom: "FOR SURVIVING DECADES" },
-    { pal: "char",    bd: "horizon", art: OBJ.chair,                     top: "RESERVED",       bottom: "YOUR ROCKING CHAIR" }
-  ];
-
-  function buildScene(s) {
-    var p = PAL[s.pal];
-    var topLen = Math.min(272, s.top.length * 23);
-    var botLen = Math.min(256, s.bottom.length * 13.5);
-    return '<svg class="poster" viewBox="0 0 300 400" role="img" aria-label="Original wartime-style poster. ' + s.top + ' ' + s.bottom + '">' +
-      '<rect width="300" height="400" fill="' + p.bg + '"/>' +
-      BD[s.bd](p) + s.art(p) +
-      '<text x="150" y="58" text-anchor="middle" style="font-family:var(--font-display)" font-size="40" textLength="' + topLen + '" lengthAdjust="spacingAndGlyphs" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + s.top + '</text>' +
-      '<rect x="14" y="340" width="272" height="46" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/>' +
-      '<text x="150" y="372" text-anchor="middle" style="font-family:var(--font-display)" font-size="24" textLength="' + botLen + '" lengthAdjust="spacingAndGlyphs" fill="' + INK + '">' + s.bottom + '</text>' +
-      '</svg>';
-  }
-
-  var BLUE = "#3f8fd2", PINK = "#e8829e", MINT = "#4cae8a", YEL = "#f0c53a", BEAR = "#a8703e", TAN = "#e0b886", WHITEY = "#fffaf0", BSKIN = "#f2c9a0", ORANGE = "#e8742a", HORSE = "#d79a55";
-  PAL.sky = { bg: "#3f8fd2", ray: "#5aa5e0", coat: "#2d6fa8" };
-  PAL.pink = { bg: "#e8829e", ray: "#f09ab2", coat: "#c25f7d" };
-  PAL.mint = { bg: "#4cae8a", ray: "#68c3a0", coat: "#2f8466" };
-  PAL.sun = { bg: "#f0c53a", ray: "#f7d760", coat: "#c9a020" };
-  PAL.lilac = { bg: "#8b78c9", ray: "#a090d8", coat: "#6a58a8" };
-
-  function sk(fill, w) { return ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (w || 4) + '"'; }
-  function ln(d, color, w) { return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
-  function txt(x, y, size, fill, s) {
-    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font-family:var(--font-display)" font-size="' + size + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2" paint-order="stroke">' + s + '</text>';
-  }
-  function bow(x, y, c) {
-    return '<polygon points="' + x + ',' + y + ' ' + (x - 12) + ',' + (y - 8) + ' ' + (x - 12) + ',' + (y + 8) + '"' + sk(c, 2) + '/>' +
-           '<polygon points="' + x + ',' + y + ' ' + (x + 12) + ',' + (y - 8) + ' ' + (x + 12) + ',' + (y + 8) + '"' + sk(c, 2) + '/>' +
-           '<circle cx="' + x + '" cy="' + y + '" r="4"' + sk(c, 2) + '/>';
-  }
-  function note(x, y) {
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="7" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + INK + '"/>' +
-           ln('M' + (x + 9) + ' ' + (y - 3) + ' V' + (y - 38), INK, 4) +
-           '<path d="M' + (x + 9) + ' ' + (y - 38) + ' q14 4 12 18 q-6 -10 -12 -8 Z" fill="' + INK + '"/>';
-  }
-
-  function babyFace(cx, cy, smile) {
-    var s = '';
-    s += '<circle cx="' + (cx - 54) + '" cy="' + (cy + 4) + '" r="11"' + sk(BSKIN, 3) + '/>';
-    s += '<circle cx="' + (cx + 54) + '" cy="' + (cy + 4) + '" r="11"' + sk(BSKIN, 3) + '/>';
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="54"' + sk(BSKIN, 4) + '/>';
-    s += ln('M' + (cx - 8) + ' ' + (cy - 52) + ' Q' + (cx + 2) + ' ' + (cy - 82) + ' ' + (cx + 16) + ' ' + (cy - 58), INK, 5);
-    [-20, 20].forEach(function (d) {
-      s += '<ellipse cx="' + (cx + d) + '" cy="' + (cy - 2) + '" rx="7" ry="9" fill="' + INK + '"/>';
-      s += '<circle cx="' + (cx + d + 2) + '" cy="' + (cy - 6) + '" r="2.5" fill="#fff"/>';
-      s += '<circle cx="' + (cx + d * 1.65) + '" cy="' + (cy + 16) + '" r="9" fill="' + PINK + '" opacity="0.55"/>';
-    });
-    if (smile) s += ln('M' + (cx - 12) + ' ' + (cy + 20) + ' Q' + cx + ' ' + (cy + 34) + ' ' + (cx + 12) + ' ' + (cy + 20), INK, 4);
-    return s;
-  }
-
-  function y1() {
-    return '<path d="M52 400 Q62 262 150 250 Q238 262 248 400 Z"' + sk(WHITEY, 4) + '/>' +
-           babyFace(150, 200, false) +
-           ln('M150 252 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', INK, 8) +
-           ln('M150 252 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', BLUE, 4) +
-           '<ellipse cx="150" cy="236" rx="26" ry="13"' + sk(BLUE, 3) + '/>' +
-           '<circle cx="150" cy="236" r="5" fill="' + CREAM + '"/>';
-  }
-  function y2(p) {
-    return '<path d="M44 400 Q56 262 150 250 Q244 262 256 400 Z"' + sk(p.coat, 4) + '/>' +
-           '<path d="M126 258 L150 290 L174 258" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/>' +
-           '<g fill="' + GOLD + '" stroke="' + INK + '" stroke-width="2">' + star(98, 322, 14) + star(202, 322, 14) + '</g>' +
-           babyFace(150, 212, false) +
-           ln('M120 192 L140 200', INK, 6) + ln('M180 192 L160 200', INK, 6) +
-           '<ellipse cx="150" cy="246" rx="14" ry="11" fill="' + INK + '"/>' +
-           '<ellipse cx="150" cy="251" rx="8" ry="4" fill="' + RED + '"/>' +
-           '<ellipse cx="150" cy="165" rx="78" ry="13" fill="' + BRIM + '"/>' +
-           '<path d="M100 164 Q102 112 150 102 Q198 112 200 164 Q150 176 100 164 Z" fill="' + BRIM + '"/>' +
-           '<path d="M100 158 Q150 172 200 158 L200 164 Q150 178 100 164 Z" fill="' + INK + '" opacity="0.55"/>';
-  }
-  function y3() {
-    return '<g transform="rotate(-20 150 210)">' +
-           '<rect x="140" y="226" width="20" height="104" rx="10"' + sk(YEL, 4) + '/>' +
-           '<ellipse cx="150" cy="226" rx="26" ry="9"' + sk(YEL, 3) + '/>' +
-           '<circle cx="150" cy="160" r="62"' + sk(PINK, 5) + '/>' +
-           ln('M96 146 Q150 196 204 146', WHITEY, 7) +
-           '<circle cx="124" cy="116" r="7" fill="' + WHITEY + '"/><circle cx="172" cy="112" r="7" fill="' + YEL + '"/>' +
-           '<circle cx="190" cy="186" r="6" fill="' + YEL + '"/><circle cx="108" cy="184" r="6" fill="' + WHITEY + '"/>' +
-           '</g>';
-  }
-  function y4() {
-    return '<ellipse cx="150" cy="282" rx="68" ry="52"' + sk(BEAR, 4) + '/>' +
-           '<ellipse cx="150" cy="290" rx="40" ry="34" fill="' + TAN + '"/>' +
-           '<ellipse cx="84" cy="262" rx="18" ry="30" transform="rotate(30 84 262)"' + sk(BEAR, 4) + '/>' +
-           '<ellipse cx="216" cy="262" rx="18" ry="30" transform="rotate(-30 216 262)"' + sk(BEAR, 4) + '/>' +
-           '<ellipse cx="112" cy="326" rx="26" ry="14"' + sk(BEAR, 4) + '/><ellipse cx="188" cy="326" rx="26" ry="14"' + sk(BEAR, 4) + '/>' +
-           '<circle cx="106" cy="126" r="20"' + sk(BEAR, 4) + '/><circle cx="194" cy="126" r="20"' + sk(BEAR, 4) + '/>' +
-           '<circle cx="106" cy="128" r="10" fill="' + TAN + '"/><circle cx="194" cy="128" r="10" fill="' + TAN + '"/>' +
-           '<circle cx="150" cy="170" r="56"' + sk(BEAR, 4) + '/>' +
-           '<ellipse cx="150" cy="190" rx="26" ry="20"' + sk(TAN, 3) + '/>' +
-           '<ellipse cx="150" cy="180" rx="9" ry="6" fill="' + INK + '"/>' +
-           ln('M150 186 L150 194 M140 198 Q150 206 160 198', INK, 3) +
-           '<circle cx="128" cy="158" r="6" fill="' + INK + '"/><circle cx="172" cy="158" r="6" fill="' + INK + '"/>' +
-           '<circle cx="130" cy="156" r="2" fill="#fff"/><circle cx="174" cy="156" r="2" fill="#fff"/>' +
-           '<polygon points="150,236 126,224 126,248"' + sk(RED, 3) + '/><polygon points="150,236 174,224 174,248"' + sk(RED, 3) + '/>' +
-           '<circle cx="150" cy="236" r="6"' + sk(RED, 3) + '/>';
-  }
-  function y5() {
-    return '<path d="M132 150 Q132 104 150 94 Q168 104 168 150 Z"' + sk("#f2c27a", 3) + '/>' +
-           '<rect x="110" y="170" width="80" height="150" rx="20"' + sk("#cfe9f7", 5) + '/>' +
-           '<rect x="114" y="214" width="72" height="102" rx="14" fill="' + WHITEY + '"/>' +
-           ln('M114 232 H132 M114 252 H128 M114 272 H132 M114 292 H128', BLUE, 3) +
-           '<path d="M150 296 C128 278 132 260 150 270 C168 260 172 278 150 296 Z"' + sk(PINK, 3) + '/>' +
-           '<rect x="102" y="148" width="96" height="26" rx="8"' + sk(PINK, 4) + '/>';
-  }
-  function y6() {
-    return '<rect x="54" y="244" width="92" height="90"' + sk(RED, 4) + '/>' +
-           '<rect x="154" y="244" width="92" height="90"' + sk(MINT, 4) + '/>' +
-           txt(100, 312, 62, WHITEY, 'A') + txt(200, 312, 62, WHITEY, 'B') +
-           '<g transform="rotate(-6 150 197)"><rect x="104" y="152" width="92" height="90"' + sk(YEL, 4) + '/>' + txt(150, 220, 62, WHITEY, 'C') + '</g>';
-  }
-  function y7() {
-    return '<path d="M66 232 L40 206 L90 218 Z"' + sk(YEL, 4) + '/>' +
-           '<ellipse cx="140" cy="262" rx="84" ry="56"' + sk(YEL, 5) + '/>' +
-           '<path d="M94 256 Q128 304 178 266 Q150 238 94 256 Z"' + sk("#e3b21a", 3) + '/>' +
-           '<circle cx="190" cy="176" r="46"' + sk(YEL, 5) + '/>' +
-           '<path d="M228 176 Q272 170 266 194 Q244 200 228 194 Z"' + sk(ORANGE, 4) + '/>' +
-           '<circle cx="202" cy="164" r="6" fill="' + INK + '"/><circle cx="204" cy="162" r="2" fill="#fff"/>' +
-           ln('M24 326 Q54 308 84 326 T144 326 T204 326 T264 326', CREAM, 5) +
-           '<circle cx="58" cy="292" r="8" fill="none" stroke="' + CREAM + '" stroke-width="3"/><circle cx="248" cy="302" r="6" fill="none" stroke="' + CREAM + '" stroke-width="3"/>';
-  }
-  function balloon(cx, cy, rx, ry, c) {
-    return '<path d="M' + cx + ' ' + (cy + ry) + ' L' + (cx - 7) + ' ' + (cy + ry + 12) + ' L' + (cx + 7) + ' ' + (cy + ry + 12) + ' Z"' + sk(c, 3) + '/>' +
-           '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"' + sk(c, 4) + '/>' +
-           '<ellipse cx="' + (cx - rx * 0.4) + '" cy="' + (cy - ry * 0.4) + '" rx="' + (rx * 0.16) + '" ry="' + (ry * 0.28) + '" fill="#fff" opacity="0.55" transform="rotate(25 ' + (cx - rx * 0.4) + ' ' + (cy - ry * 0.4) + ')"/>';
-  }
-  function y8() {
-    return ln('M96 238 Q120 290 150 326', INK, 3) + ln('M204 238 Q180 290 150 326', INK, 3) + ln('M150 202 L150 326', INK, 3) +
-           balloon(150, 138, 42, 52, BLUE) + balloon(96, 176, 40, 50, RED) + balloon(204, 176, 40, 50, YEL) + bow(150, 326, PINK);
-  }
-  function leg(x1, y1, x2, y2) { return ln('M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2, INK, 18) + ln('M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2, HORSE, 11); }
-  function y9() {
-    return ln('M44 312 Q150 352 256 312', WOOD, 12) +
-           leg(106, 262, 100, 322) + leg(128, 268, 124, 326) + leg(176, 268, 184, 328) + leg(196, 262, 200, 326) +
-           ln('M82 232 Q50 246 58 292', RED, 10) +
-           '<ellipse cx="150" cy="240" rx="70" ry="34"' + sk(HORSE, 4) + '/>' +
-           '<path d="M184 222 L204 154 L238 164 L222 246 Z"' + sk(HORSE, 4) + '/>' +
-           '<ellipse cx="240" cy="150" rx="36" ry="20" transform="rotate(25 240 150)"' + sk(HORSE, 4) + '/>' +
-           '<path d="M222 134 L226 112 L240 130 Z"' + sk(HORSE, 3) + '/>' +
-           '<circle cx="248" cy="146" r="4" fill="' + INK + '"/>' +
-           ln('M204 154 Q192 190 184 224', RED, 10) +
-           '<rect x="126" y="208" width="48" height="18" rx="8"' + sk(RED, 3) + '/>';
-  }
-  function y10() {
-    return ln('M150 82 V104', WHITEY, 5) + ln('M50 104 H250', WHITEY, 7) +
-           ln('M84 104 V152', WHITEY, 3) + ln('M150 104 V204', WHITEY, 3) + ln('M216 104 V170', WHITEY, 3) +
-           '<g' + sk(YEL, 3) + '>' + star(84, 184, 32) + '</g>' +
-           '<path d="M160 204 A38 38 0 1 0 190 252 A30 30 0 1 1 160 204 Z"' + sk(YEL, 3) + '/>' +
-           '<g' + sk(WHITEY, 3) + '><circle cx="200" cy="196" r="16"/><circle cx="222" cy="188" r="20"/><circle cx="244" cy="198" r="14"/></g>';
-  }
-  function y11() {
-    var s = '<rect x="16" y="324" width="268" height="8" fill="' + INK + '"/>';
-    s += '<circle cx="82" cy="176" r="13"' + sk(CREAM, 3) + '/><circle cx="66" cy="148" r="17"' + sk(CREAM, 3) + '/><circle cx="94" cy="118" r="21"' + sk(CREAM, 3) + '/>';
-    s += '<path d="M62 226 L66 192 L90 192 L94 226 Z" fill="' + INK + '"/><rect x="58" y="184" width="40" height="10" rx="4" fill="' + INK + '"/>';
-    s += '<rect x="44" y="224" width="124" height="64" rx="12"' + sk(RED, 4) + '/>' + ln('M100 226 V286', YEL, 6);
-    s += '<rect x="136" y="190" width="52" height="98" rx="6"' + sk(BLUE, 4) + '/><rect x="130" y="182" width="64" height="12" rx="4" fill="' + INK + '"/>';
-    s += '<rect x="146" y="204" width="32" height="28" rx="4"' + sk(CREAM, 3) + '/>';
-    s += ln('M188 280 H204', INK, 5) + '<rect x="204" y="232" width="72" height="56" rx="8"' + sk(MINT, 4) + '/>';
-    [68, 118, 166, 222, 262].forEach(function (x) { s += '<circle cx="' + x + '" cy="304" r="19"' + sk(YEL, 4) + '/><circle cx="' + x + '" cy="304" r="5" fill="' + INK + '"/>'; });
-    return s;
-  }
-  function y12() {
-    return '<polygon points="150,92 86,170 150,170"' + sk(YEL, 3) + '/><polygon points="150,92 214,170 150,170"' + sk(RED, 3) + '/>' +
-           '<polygon points="86,170 150,170 150,262"' + sk(RED, 3) + '/><polygon points="214,170 150,170 150,262"' + sk(YEL, 3) + '/>' +
-           '<polygon points="150,92 214,170 150,262 86,170" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
-           ln('M150 262 Q116 280 150 298 T150 334', INK, 3) + bow(141, 281, PINK) + bow(158, 306, MINT) + bow(147, 326, YEL);
-  }
-  function y13() {
-    return ln('M104 196 Q58 200 62 250 Q66 280 108 280', PINK, 12) + ln('M196 196 Q242 200 238 250 Q234 280 192 280', PINK, 12) +
-           '<path d="M104 168 L196 168 L186 320 L114 320 Z"' + sk(BLUE, 5) + '/>' +
-           '<g' + sk(YEL, 3) + '>' + star(150, 244, 30) + '</g>' +
-           '<path d="M130 150 L136 118 L164 118 L170 150 Z"' + sk(PINK, 4) + '/>' +
-           '<rect x="98" y="148" width="104" height="26" rx="8"' + sk(PINK, 4) + '/>' +
-           '<ellipse cx="150" cy="118" rx="14" ry="4" fill="' + INK + '"/>';
-  }
-  function y14() {
-    return '<ellipse cx="122" cy="132" rx="17" ry="50" transform="rotate(-10 122 132)"' + sk(WHITEY, 4) + '/>' +
-           '<ellipse cx="178" cy="132" rx="17" ry="50" transform="rotate(10 178 132)"' + sk(WHITEY, 4) + '/>' +
-           '<ellipse cx="122" cy="136" rx="8" ry="38" transform="rotate(-10 122 136)" fill="' + PINK + '"/>' +
-           '<ellipse cx="178" cy="136" rx="8" ry="38" transform="rotate(10 178 136)" fill="' + PINK + '"/>' +
-           '<ellipse cx="150" cy="306" rx="50" ry="34"' + sk(WHITEY, 4) + '/>' +
-           '<circle cx="150" cy="214" r="48"' + sk(WHITEY, 4) + '/>' +
-           '<circle cx="132" cy="208" r="5" fill="' + INK + '"/><circle cx="168" cy="208" r="5" fill="' + INK + '"/>' +
-           '<circle cx="122" cy="226" r="8" fill="' + PINK + '" opacity="0.5"/><circle cx="178" cy="226" r="8" fill="' + PINK + '" opacity="0.5"/>' +
-           '<polygon points="144,220 156,220 150,228"' + sk(PINK, 2) + '/>' +
-           ln('M150 228 V234 M141 238 Q150 244 150 234 Q150 244 159 238', INK, 3) +
-           ln('M100 224 L122 228 M100 236 L122 234 M200 224 L178 228 M200 236 L178 234', INK, 2) +
-           '<polygon points="150,262 128,252 128,272"' + sk(BLUE, 3) + '/><polygon points="150,262 172,252 172,272"' + sk(BLUE, 3) + '/><circle cx="150" cy="262" r="5"' + sk(BLUE, 3) + '/>';
-  }
-  function shoe(dx, dy, c) {
-    return '<g transform="translate(' + dx + ' ' + dy + ')">' +
-           '<path d="M0 74 Q0 26 30 18 L50 18 Q54 42 80 48 Q98 52 98 74 Q98 90 80 90 L16 90 Q0 90 0 74 Z"' + sk(c, 4) + '/>' +
-           ln('M4 80 H94', INK, 3) +
-           '<rect x="24" y="0" width="32" height="22" rx="6"' + sk(WHITEY, 3) + '/>' +
-           ln('M30 56 Q52 66 76 56', WHITEY, 6) +
-           '<circle cx="54" cy="62" r="5"' + sk(YEL, 2) + '/></g>';
-  }
-  function y15() { return shoe(46, 200, PINK) + shoe(150, 156, BLUE); }
-  function y16() {
-    var b = '', t = '', i;
-    for (i = 0; i < 8; i++) b += ' q10 18 20 0';
-    for (i = 0; i < 5; i++) t += ' q10 16 20 0';
-    return '<ellipse cx="150" cy="326" rx="104" ry="12"' + sk(WHITEY, 3) + '/>' +
-           '<rect x="70" y="254" width="160" height="70" rx="10"' + sk(PINK, 4) + '/>' +
-           '<rect x="71" y="256" width="158" height="9" fill="' + WHITEY + '"/>' +
-           '<path d="M70 264' + b + '"' + sk(WHITEY, 3) + '/>' +
-           '<rect x="100" y="196" width="100" height="58" rx="10"' + sk(YEL, 4) + '/>' +
-           '<rect x="101" y="198" width="98" height="9" fill="' + WHITEY + '"/>' +
-           '<path d="M100 206' + t + '"' + sk(WHITEY, 3) + '/>' +
-           ln('M92 304 l6 -4 M130 296 l6 4 M176 306 l6 -4 M208 296 l6 4 M112 314 l6 -3', BLUE, 4) +
-           '<rect x="144" y="150" width="12" height="46"' + sk(BLUE, 3) + '/>' +
-           ln('M144 164 l12 -4 M144 176 l12 -4 M144 188 l12 -4', WHITEY, 3) +
-           '<path d="M150 122 Q136 144 150 156 Q164 144 150 122 Z"' + sk("#f6a21c", 3) + '/>' +
-           '<path d="M150 134 Q144 144 150 150 Q156 144 150 134 Z" fill="' + YEL + '"/>';
-  }
-  function y17() {
-    var s = '<rect x="94" y="98" width="112" height="226" rx="20"' + sk("#1b1f2a", 5) + '/>' +
-            '<rect x="102" y="114" width="96" height="194" rx="8" fill="#bfe3f5"/>' +
-            '<rect x="136" y="102" width="28" height="6" rx="3" fill="#000"/>' +
-            '<rect x="122" y="122" width="56" height="10" rx="5" fill="' + INK + '" opacity="0.6"/>';
-    var cols = [RED, YEL, MINT, PINK, BLUE, YEL, MINT, RED, BLUE, PINK, RED, YEL], r, c;
-    for (r = 0; r < 4; r++) for (c = 0; c < 3; c++) {
-      s += '<rect x="' + (108 + c * 30) + '" y="' + (150 + r * 34) + '" width="24" height="24" rx="7" fill="' + cols[r * 3 + c] + '"/>';
-    }
-    s += '<rect x="106" y="288" width="88" height="14" rx="7" fill="' + WHITEY + '"/>';
-    s += '<circle cx="202" cy="104" r="16"' + sk(RED, 3) + '/><text x="202" y="110" text-anchor="middle" style="font-family:var(--font-display)" font-size="16" fill="' + WHITEY + '">99</text>';
-    return s;
-  }
-  function y18() {
-    return ln('M20 190 H70 M30 208 H84 M16 226 H60', WHITEY, 5) +
-           '<g transform="rotate(-14 150 250)">' +
-           '<rect x="86" y="256" width="20" height="10"' + ' fill="' + INK + '"/><rect x="194" y="256" width="20" height="10" fill="' + INK + '"/>' +
-           '<circle cx="96" cy="272" r="16"' + sk(RED, 4) + '/><circle cx="204" cy="272" r="16"' + sk(RED, 4) + '/>' +
-           '<rect x="44" y="232" width="212" height="24" rx="12"' + sk(BLUE, 4) + '/>' +
-           '<path d="M70 244 H230" stroke="' + WHITEY + '" stroke-width="4" stroke-dasharray="10 8" fill="none"/></g>' +
-           '<g' + sk(GOLD, 3) + '>' + star(236, 164, 18) + '</g>';
-  }
-  function y19() {
-    return ln('M78 252 Q78 108 150 108 Q222 108 222 252', INK, 18) + ln('M78 252 Q78 108 150 108 Q222 108 222 252', YEL, 10) +
-           '<rect x="56" y="222" width="50" height="88" rx="22"' + sk(BLUE, 5) + '/><rect x="194" y="222" width="50" height="88" rx="22"' + sk(BLUE, 5) + '/>' +
-           '<circle cx="81" cy="266" r="12" fill="' + WHITEY + '" opacity="0.5"/><circle cx="219" cy="266" r="12" fill="' + WHITEY + '" opacity="0.5"/>' +
-           note(126, 280) + note(172, 246);
-  }
-  function y20() {
-    var s = '<rect x="146" y="200" width="8" height="136" rx="4"' + sk(WOOD, 3) + '/>', cs = [RED, YEL, BLUE, PINK];
-    for (var i = 0; i < 4; i++) {
-      s += '<g transform="rotate(' + (i * 90) + ' 150 190)"><path d="M150 190 L150 112 Q200 120 196 190 Z"' + sk(cs[i], 3) + '/></g>';
-    }
-    return s + '<circle cx="150" cy="190" r="9"' + sk(CREAM, 3) + '/>';
-  }
-
-  var YSCENES = [
-    { pal: "pink",  bd: "rays",    art: y1,  top: "GOO GOO!",     bottom: "SORRY, WHIPPERSNAPPER!" },
-    { pal: "olive", bd: "stripes", art: y2,  top: "ATTENTION!",   bottom: "NAP TIME, RECRUIT!" },
-    { pal: "sky",   bd: "dots",    art: y3,  top: "SHAKE IT!",    bottom: "STILL A BABY, KID!" },
-    { pal: "mint",  bd: "stars",   art: y4,  top: "HUGS ISSUED!", bottom: "TOO YOUNG FOR THIS WAR" },
-    { pal: "lilac", bd: "checker", art: y5,  top: "MILK RATION!", bottom: "ONE BOTTLE PER KID" },
-    { pal: "sky",   bd: "bunting", art: y6,  top: "A B C!",       bottom: "JUST LEARNING ABCS" },
-    { pal: "sky",   bd: "rays",    art: y7,  top: "QUACK!",       bottom: "BATH TIME, KID" },
-    { pal: "mint",  bd: "dots",    art: y8,  top: "UP, UP!",      bottom: "YOUTH DETECTED" },
-    { pal: "lilac", bd: "stars",   art: y9,  top: "GIDDYUP!",     bottom: "RIDE ON, YOUNGSTER" },
-    { pal: "navy",  bd: "stars",   art: y10, top: "SWEET DREAMS", bottom: "NO WAR STORIES HERE" },
-    { pal: "sun",   bd: "checker", art: y11, top: "ALL ABOARD!",  bottom: "CHOO CHOO, KID" },
-    { pal: "sky",   bd: "dots",    art: y12, top: "FLY HIGH!",    bottom: "THE FUTURE IS YOURS" },
-    { pal: "sun",   bd: "rays",    art: y13, top: "SIP SIP!",     bottom: "SIPPY CUP BRIGADE" },
-    { pal: "mint",  bd: "rays",    art: y14, top: "SO SOFT!",     bottom: "BORN YESTERDAY" },
-    { pal: "lilac", bd: "dots",    art: y15, top: "TINY BOOTS!",  bottom: "NOT FOR MARCHING" },
-    { pal: "sky",   bd: "bunting", art: y16, top: "NEW HERE!",    bottom: "JUST GETTING STARTED" },
-    { pal: "lilac", bd: "stripes", art: y17, top: "SCROLL ON!",   bottom: "HISTORY CAN WAIT" },
-    { pal: "sun",   bd: "stripes", art: y18, top: "KICKFLIP!",    bottom: "RADICAL YOUNGSTER" },
-    { pal: "pink",  bd: "rays",    art: y19, top: "TURN IT UP!",  bottom: "YOUTH ON THE AIR" },
-    { pal: "mint",  bd: "stripes", art: y20, top: "SPIN IT!",     bottom: "YOUNG AND BREEZY" }
-  ];
-
-  var YQUIPS = [
-    "Closer to today than to the end of WWII. Enjoy this time while it lasts."
-  ];
-
-  var lastY = -1;
-  function youngPosterSVG() {
+  var QUIP = '';
+  var CREDIT = '', CREDIT_TXT = '';
+  var lastPoster = -1;
+  function photoPoster() {
     var i;
-    do { i = Math.floor(Math.random() * YSCENES.length); } while (i === lastY && YSCENES.length > 1);
-    lastY = i;
-    return buildScene(YSCENES[i]);
+    do { i = Math.floor(Math.random() * POOL.length); } while (i === lastPoster && POOL.length > 1);
+    lastPoster = i;
+    var p = POOL[i], h = Math.round(300 * p.h / p.w);
+    QUIP = QMAP[p.t] || ''; CREDIT_TXT = p.t + ', U.S. World War II poster (44-PA series), National Archives.'; CREDIT = esc(p.t) + ', U.S. World War II poster (44-PA series), National Archives.';
+    return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + ', a U.S. World War II poster"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
   }
-
-  var ORANGE2 = "#e8742a";
-  function tx(x, y, size, fill, s, anchor) {
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '" style="font-family:var(--font-display)" font-size="' + size + '" fill="' + fill + '">' + s + '</text>';
-  }
-
-  function t1() { // television
-    var s = ln('M150 126 L108 82', INK, 5) + ln('M150 126 L196 90', INK, 5) +
-      '<circle cx="108" cy="82" r="5" fill="' + INK + '"/><circle cx="196" cy="90" r="5" fill="' + INK + '"/>' +
-      ln('M92 296 L82 326', INK, 9) + ln('M208 296 L218 326', INK, 9) +
-      '<rect x="50" y="126" width="200" height="170" rx="20"' + sk(WOOD, 5) + '/>' +
-      '<rect x="66" y="142" width="128" height="138" rx="16"' + sk("#bfe3f5", 4) + '/>';
-    [CREAM, YEL, "#3fb0c8", MINT, PINK, RED].forEach(function (c, i) { s += '<rect x="' + (74 + i * 19) + '" y="152" width="19" height="104" fill="' + c + '"/>'; });
-    s += '<rect x="74" y="256" width="114" height="14" fill="#2a2e20"/>' +
-      '<ellipse cx="88" cy="160" rx="12" ry="5" fill="#fff" opacity="0.5" transform="rotate(-30 88 160)"/>' +
-      '<circle cx="222" cy="170" r="11"' + sk(GOLD, 3) + '/><circle cx="222" cy="206" r="11"' + sk(GOLD, 3) + '/>' +
-      ln('M208 238 H238 M208 250 H238 M208 262 H238', INK, 3);
-    return s;
-  }
-  function t2() { // trophy
-    return ln('M100 124 H72 Q64 124 66 136 Q72 172 104 176', INK, 16) + ln('M100 124 H72 Q64 124 66 136 Q72 172 104 176', GOLD, 8) +
-      ln('M200 124 H228 Q236 124 234 136 Q228 172 196 176', INK, 16) + ln('M200 124 H228 Q236 124 234 136 Q228 172 196 176', GOLD, 8) +
-      '<path d="M100 112 H200 V160 Q200 206 150 214 Q100 206 100 160 Z"' + sk(GOLD, 5) + '/>' +
-      '<g' + sk(WHITEY, 3) + '>' + star(150, 160, 26) + '</g>' +
-      ln('M114 126 V158', WHITEY, 5).replace('stroke-linecap="round"', 'stroke-linecap="round" opacity="0.5"') +
-      '<rect x="138" y="212" width="24" height="36"' + sk(GOLD, 4) + '/>' +
-      '<rect x="104" y="246" width="92" height="18" rx="4"' + sk(WOOD, 4) + '/>' +
-      '<rect x="92" y="262" width="116" height="34" rx="4"' + sk(WOOD, 4) + '/><rect x="126" y="272" width="48" height="14"' + sk(GOLD, 2) + '/>';
-  }
-  function t3() { // light bulb
-    var s = '';
-    [-80, -40, 0, 40, 80].forEach(function (a) {
-      var r = a * Math.PI / 180, cx = 150, cy = 158;
-      s += ln('M' + (cx + 66 * Math.sin(r)).toFixed(1) + ' ' + (cy - 66 * Math.cos(r)).toFixed(1) + ' L' + (cx + 82 * Math.sin(r)).toFixed(1) + ' ' + (cy - 82 * Math.cos(r)).toFixed(1), CREAM, 6);
-    });
-    return s +
-      '<path d="M112 206 Q96 182 98 160 A52 52 0 1 1 202 160 Q204 182 188 206 Q180 218 180 228 H120 Q120 218 112 206 Z"' + sk(YEL, 5) + '/>' +
-      ln('M130 228 V194 L140 174 L150 194 L160 174 L170 194 V228', INK, 3) +
-      '<ellipse cx="126" cy="132" rx="10" ry="18" transform="rotate(30 126 132)" fill="#fff" opacity="0.5"/>' +
-      '<rect x="118" y="228" width="64" height="14"' + sk("#b8bcc6", 4) + '/><rect x="122" y="242" width="56" height="12"' + sk("#8892a6", 3) + '/><rect x="130" y="254" width="40" height="12" rx="6" fill="' + INK + '"/>';
-  }
-  function t4() { // open book
-    return '<path d="M44 290 Q100 276 150 296 Q200 276 256 290 V302 Q200 290 150 310 Q100 290 44 302 Z"' + sk(RED, 4) + '/>' +
-      '<path d="M150 126 Q100 108 56 120 V284 Q100 272 150 292 Z"' + sk(WHITEY, 4) + '/>' +
-      '<path d="M150 126 Q200 108 244 120 V284 Q200 272 150 292 Z"' + sk(WHITEY, 4) + '/>' +
-      ln('M76 150 Q110 144 134 152 M76 172 Q110 166 134 174 M76 194 Q110 188 134 196 M76 216 Q110 210 134 218', INK, 3) +
-      ln('M224 150 Q190 144 166 152 M224 172 Q190 166 166 174 M224 194 Q190 188 166 196 M224 216 Q190 210 166 218', INK, 3) +
-      '<polygon points="170,292 170,326 179,318 188,326 188,292"' + sk(BLUE, 3) + '/>';
-  }
-  function t5() { // rotary phone
-    var s = '<path d="M40 314 Q40 236 90 214 Q150 196 210 214 Q260 236 260 314 Z"' + sk(RED, 5) + '/>' +
-      '<path d="M56 176 Q56 150 80 150 H220 Q244 150 244 176 Q244 190 232 190 L208 190 Q200 176 188 176 H112 Q100 176 92 190 L68 190 Q56 190 56 176 Z"' + sk("#8f1d17", 4) + '/>' +
-      '<circle cx="150" cy="264" r="56"' + sk(CREAM, 4) + '/>';
-    for (var k = 0; k < 10; k++) {
-      var a = (60 + k * 30) * Math.PI / 180;
-      s += '<circle cx="' + (150 + 40 * Math.cos(a)).toFixed(1) + '" cy="' + (264 + 40 * Math.sin(a)).toFixed(1) + '" r="8" fill="#2a2e20"/>';
-    }
-    return s + '<circle cx="150" cy="264" r="15"' + sk(WHITEY, 3) + '/>';
-  }
-  function t6() { // clapperboard
-    var s = '<rect x="60" y="176" width="180" height="140"' + sk("#2a2e20", 4) + '/>';
-    var i;
-    for (i = 0; i < 6; i += 2) s += '<polygon points="' + (60 + i * 30) + ',176 ' + (90 + i * 30) + ',176 ' + (105 + i * 30) + ',156 ' + (75 + i * 30) + ',156" fill="' + CREAM + '"/>';
-    s += ln('M76 214 H224 M76 240 H224 M76 266 H224 M76 292 H190', CREAM, 3) +
-      tx(78, 206, 13, CREAM, "SCENE 1", "start") + tx(222, 206, 13, CREAM, "TAKE 1", "end");
-    s += '<g transform="rotate(-14 62 150)"><rect x="60" y="128" width="180" height="30"' + sk("#2a2e20", 4) + '/>';
-    for (i = 0; i < 6; i += 2) s += '<polygon points="' + (60 + i * 30) + ',158 ' + (90 + i * 30) + ',158 ' + (105 + i * 30) + ',128 ' + (75 + i * 30) + ',128" fill="' + CREAM + '"/>';
-    return s + '</g>';
-  }
-  function t7() { // popcorn
-    var s = '';
-    [[110, 176, 18], [200, 184, 16], [126, 150, 16], [190, 150, 15], [142, 162, 20], [176, 168, 19], [160, 140, 17]].forEach(function (k) {
-      s += '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="' + k[2] + '"' + sk(CREAM, 3) + '/><circle cx="' + (k[0] + 4) + '" cy="' + (k[1] - 3) + '" r="' + (k[2] * 0.4).toFixed(1) + '" fill="' + YEL + '"/>';
-    });
-    s += '<path d="M92 190 L208 190 L196 310 L104 310 Z"' + sk(WHITEY, 5) + '/>';
-    for (var i = 0; i < 6; i += 2) {
-      var t0 = 92 + i * (116 / 6), t1 = 92 + (i + 1) * (116 / 6), b0 = 104 + i * (92 / 6), b1 = 104 + (i + 1) * (92 / 6);
-      s += '<polygon points="' + t0.toFixed(1) + ',190 ' + t1.toFixed(1) + ',190 ' + b1.toFixed(1) + ',310 ' + b0.toFixed(1) + ',310" fill="' + RED + '"/>';
-    }
-    return s + '<path d="M92 190 L208 190 L196 310 L104 310 Z" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>';
-  }
-  function t8() { // game controller
-    return ln('M150 274 Q150 312 118 324', INK, 5) +
-      '<rect x="40" y="170" width="220" height="104" rx="10"' + sk("#d8d4c4", 5) + '/>' +
-      '<rect x="52" y="182" width="196" height="80" rx="6"' + sk("#3b3f4a", 3) + '/>' +
-      '<rect x="80" y="214" width="48" height="16" fill="#0e0f12" stroke="' + CREAM + '" stroke-width="1.5"/><rect x="96" y="198" width="16" height="48" fill="#0e0f12" stroke="' + CREAM + '" stroke-width="1.5"/>' +
-      '<rect x="138" y="232" width="22" height="9" rx="4" fill="#8a8a94"/><rect x="164" y="232" width="22" height="9" rx="4" fill="#8a8a94"/>' +
-      '<circle cx="204" cy="224" r="13"' + sk(RED, 3) + '/><circle cx="232" cy="224" r="13"' + sk(RED, 3) + '/>';
-  }
-  function t9() { // floppy disk
-    return '<path d="M70 118 Q70 110 78 110 H206 L230 134 V292 Q230 300 222 300 H78 Q70 300 70 292 Z"' + sk(BLUE, 5) + '/>' +
-      '<rect x="104" y="110" width="92" height="56"' + sk("#b8bcc6", 3) + '/><rect x="166" y="120" width="16" height="36" fill="#4a4e5a"/>' +
-      '<rect x="92" y="206" width="116" height="78" rx="3"' + sk(WHITEY, 3) + '/>' +
-      ln('M104 228 H196 M104 246 H196 M104 264 H170', INK, 2) + '<rect x="92" y="206" width="116" height="10" fill="' + RED + '"/>';
-  }
-  function t10() { // instant camera
-    var s = '<rect x="100" y="100" width="100" height="62"' + sk(WHITEY, 3) + '/><rect x="108" y="108" width="84" height="36" fill="#bfe3f5"/><circle cx="130" cy="124" r="8" fill="' + YEL + '"/>' +
-      '<rect x="50" y="150" width="200" height="146" rx="16"' + sk(WHITEY, 5) + '/>';
-    [RED, ORANGE2, YEL, MINT].forEach(function (c, i) { s += '<rect x="50" y="' + (200 + i * 6) + '" width="200" height="6" fill="' + c + '"/>'; });
-    s += '<circle cx="150" cy="258" r="38"' + sk("#2a2e20", 5) + '/><circle cx="150" cy="258" r="26" fill="#3b4a6a"/><circle cx="150" cy="258" r="12" fill="#14151a"/><circle cx="141" cy="249" r="5" fill="#fff"/>' +
-      '<rect x="198" y="162" width="34" height="22" rx="3"' + sk(CREAM, 3) + '/><rect x="68" y="164" width="30" height="20" rx="3"' + sk("#b8bcc6", 3) + '/>';
-    return s;
-  }
-  function t11() { // retro computer
-    var s = '<rect x="126" y="250" width="48" height="24"' + sk("#cfc6a2", 3) + '/>' +
-      '<rect x="68" y="104" width="164" height="150" rx="16"' + sk("#dcd2b0", 5) + '/>' +
-      '<rect x="84" y="120" width="132" height="98" rx="10"' + sk("#1d3a2a", 4) + '/>' +
-      ln('M98 142 H152 M98 160 H134', "#7ee8a0", 5) + '<rect x="140" y="154" width="12" height="12" fill="#7ee8a0"/>' +
-      '<rect x="110" y="230" width="70" height="8" rx="2" fill="#8a8574"/><circle cx="206" cy="234" r="4" fill="' + RED + '"/>' +
-      '<rect x="50" y="274" width="200" height="40" rx="6"' + sk("#cfc6a2", 4) + '/>';
-    for (var r = 0; r < 2; r++) for (var c = 0; c < 10; c++) s += '<rect x="' + (58 + c * 19) + '" y="' + (280 + r * 15) + '" width="15" height="10" rx="2" fill="' + WHITEY + '"/>';
-    return s;
-  }
-  function t12() { // newspaper
-    return '<g transform="rotate(-4 150 210)"><rect x="62" y="100" width="176" height="220"' + sk("#efe6c6", 5) + '/>' +
-      tx(150, 132, 20, INK, "THE DAILY NEWS") + ln('M74 142 H226', INK, 3) +
-      tx(150, 182, 40, RED, "EXTRA!") +
-      '<rect x="78" y="194" width="68" height="52"' + sk("#b9b28f", 2) + '/><circle cx="100" cy="212" r="8" fill="' + YEL + '"/><path d="M78 246 L104 224 L124 238 L146 220 V246Z" fill="#7a8460"/>' +
-      ln('M156 200 H224 M156 212 H224 M156 224 H224 M156 236 H224', INK, 3) +
-      ln('M78 262 H224 M78 274 H224 M78 286 H224 M78 298 H190', INK, 3) + '</g>';
-  }
-  function t13() { // pocket watch
-    var s = ln('M150 108 Q112 70 76 96 Q56 112 74 134', GOLD, 6) +
-      '<circle cx="150" cy="98" r="12" fill="none" stroke="' + GOLD + '" stroke-width="6"/><rect x="138" y="106" width="24" height="16"' + sk(GOLD, 3) + '/>' +
-      '<circle cx="150" cy="214" r="94"' + sk(GOLD, 6) + '/><circle cx="150" cy="214" r="78"' + sk(CREAM, 3) + '/>';
-    for (var i = 0; i < 12; i++) {
-      var a = i * 30 * Math.PI / 180;
-      s += ln('M' + (150 + 66 * Math.sin(a)).toFixed(1) + ' ' + (214 - 66 * Math.cos(a)).toFixed(1) + ' L' + (150 + 74 * Math.sin(a)).toFixed(1) + ' ' + (214 - 74 * Math.cos(a)).toFixed(1), INK, i % 3 ? 2 : 4);
-    }
-    return s + tx(150, 172, 18, INK, "12") + tx(196, 221, 18, INK, "3") + tx(150, 278, 18, INK, "6") + tx(104, 221, 18, INK, "9") +
-      ln('M150 214 L150 160', INK, 6) + ln('M150 214 L186 234', INK, 8) + ln('M150 214 L120 250', RED, 2) + '<circle cx="150" cy="214" r="7" fill="' + INK + '"/>';
-  }
-  function t14() { // rocket
-    return '<path d="M104 210 L66 266 L104 258 Z"' + sk(RED, 4) + '/><path d="M196 210 L234 266 L196 258 Z"' + sk(RED, 4) + '/>' +
-      '<path d="M126 250 Q150 332 174 250 Z"' + sk(ORANGE2, 3) + '/><path d="M138 250 Q150 306 162 250 Z" fill="' + YEL + '"/>' +
-      '<path d="M150 92 Q196 150 196 236 L104 236 Q104 150 150 92 Z"' + sk(WHITEY, 5) + '/>' +
-      '<path d="M150 92 Q176 120 186 156 L114 156 Q124 120 150 92 Z"' + sk(RED, 4) + '/>' +
-      '<circle cx="150" cy="192" r="22"' + sk("#bfe3f5", 5) + '/>' +
-      '<rect x="126" y="236" width="48" height="14"' + sk("#6b7080", 3) + '/>';
-  }
-  function t15() { // flip phone
-    var s = '<rect x="96" y="100" width="108" height="112" rx="10"' + sk("#2f3a4a", 5) + '/>' +
-      '<rect x="108" y="116" width="84" height="66" rx="4"' + sk("#bfe3f5", 3) + '/>' + ln('M118 132 H170 M118 148 H150', INK, 4) +
-      ln('M130 104 H170', "#8892a6", 3) +
-      '<rect x="108" y="206" width="84" height="12"' + sk("#1c2230", 2) + '/>' +
-      '<rect x="90" y="214" width="120" height="110" rx="12"' + sk("#3b4558", 5) + '/>';
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) s += '<rect x="' + (106 + c * 30) + '" y="' + (232 + r * 22) + '" width="24" height="14" rx="6" fill="#8892a6"/>';
-    return s;
-  }
-  function t16() { // microwave
-    return '<rect x="60" y="300" width="24" height="9" fill="' + INK + '"/><rect x="216" y="300" width="24" height="9" fill="' + INK + '"/>' +
-      '<rect x="44" y="150" width="212" height="150" rx="12"' + sk("#d9dbe0", 5) + '/>' +
-      '<rect x="58" y="164" width="132" height="122" rx="8"' + sk("#3a3f4c", 4) + '/>' +
-      '<rect x="68" y="174" width="112" height="102" rx="6" fill="#1a1d26"/><rect x="68" y="174" width="112" height="102" rx="6" fill="' + YEL + '" opacity="0.18"/>' +
-      '<ellipse cx="124" cy="262" rx="40" ry="8" fill="#8892a6"/><rect x="108" y="224" width="32" height="36" rx="4"' + sk(RED, 3) + '/>' + ln('M140 234 Q156 238 140 252', RED, 5) +
-      '<rect x="198" y="164" width="48" height="122"' + sk("#bfc3ca", 3) + '/><rect x="204" y="172" width="36" height="18" fill="#14151a"/>' +
-      tx(222, 186, 13, "#7ee8a0", "0:30");
-  }
-  function t17() { // vintage car
-    return ln('M20 306 H280', INK, 5) +
-      '<path d="M80 228 L104 170 Q110 156 126 156 H186 Q202 156 210 168 L232 228 Z"' + sk(RED, 5) + '/>' +
-      '<path d="M96 222 L112 178 H148 V222 Z"' + sk("#bfe3f5", 3) + '/><path d="M158 222 V178 H188 L212 222 Z"' + sk("#bfe3f5", 3) + '/>' +
-      '<rect x="36" y="224" width="232" height="48" rx="14"' + sk(RED, 5) + '/>' +
-      '<rect x="30" y="262" width="240" height="10" rx="5"' + sk("#b8bcc6", 3) + '/>' +
-      '<circle cx="262" cy="244" r="8"' + sk(YEL, 3) + '/>' +
-      '<circle cx="88" cy="278" r="26" fill="' + INK + '"/><circle cx="88" cy="278" r="12" fill="' + CREAM + '"/><circle cx="212" cy="278" r="26" fill="' + INK + '"/><circle cx="212" cy="278" r="12" fill="' + CREAM + '"/>';
-  }
-  function t18() { // jet airliner
-    var s = ln('M24 292 H72 M44 308 H100', CREAM, 5) +
-      '<polygon points="150,192 130,160 160,160 200,190"' + sk("#b8bcc6", 4) + '/>' +
-      '<polygon points="38,190 22,128 50,128 76,186"' + sk(RED, 4) + '/>' +
-      '<ellipse cx="140" cy="200" rx="120" ry="22"' + sk(WHITEY, 5) + '/>' +
-      '<polygon points="120,206 80,262 124,262 190,208"' + sk("#d8dbe2", 4) + '/>' +
-      '<ellipse cx="132" cy="238" rx="22" ry="11"' + sk("#8892a6", 3) + '/>' +
-      ln('M40 210 H236', RED, 5) + '<polygon points="238,186 254,192 234,194" fill="#4a5160"/>';
-    for (var x = 96; x <= 224; x += 16) s += '<circle cx="' + x + '" cy="194" r="4" fill="#4a5160"/>';
-    return s;
-  }
-  function t19() { // rubber stamp
-    return '<rect x="50" y="242" width="200" height="78"' + sk(WHITEY, 4) + '/>' +
-      '<g transform="rotate(-6 150 282)"><rect x="70" y="258" width="160" height="44" fill="none" stroke="' + RED + '" stroke-width="5"/>' + tx(150, 290, 30, RED, "VERIFIED") + '</g>' +
-      '<rect x="136" y="148" width="28" height="42"' + sk(WOOD, 4) + '/><circle cx="150" cy="128" r="26"' + sk(WOOD, 4) + '/>' +
-      '<rect x="86" y="188" width="128" height="26" rx="6"' + sk("#4a3a28", 4) + '/><rect x="90" y="214" width="120" height="14" fill="#2a2e20"/>';
-  }
-  function t20() { // magnifier on a calendar
-    var s = '<rect x="66" y="106" width="168" height="196"' + sk(WHITEY, 5) + '/><rect x="66" y="106" width="168" height="34"' + sk(RED, 5) + '/>' + tx(150, 131, 22, CREAM, "DATE");
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) s += '<rect x="' + (78 + c * 38) + '" y="' + (152 + r * 34) + '" width="30" height="26" fill="none" stroke="' + INK + '" stroke-width="2"/>';
-    return s + ln('M206 280 L254 326', "#3b3320", 14) +
-      '<circle cx="172" cy="238" r="54" fill="' + CREAM + '" fill-opacity="0.55" stroke="#3b3320" stroke-width="9"/>' + tx(172, 264, 72, RED, "?");
-  }
-
-  var TSCENES = [
-    { pal: "navy",    bd: "stripes", art: t1,  war: ["TUNE IN!", "OLDER THAN YOU THINK"],   now: ["STILL ON AIR", "CLOSER TO TODAY"] },
-    { pal: "red",     bd: "stars",   art: t2,  war: ["WINNER!", "CLOSER TO V-J DAY"],        now: ["CHAMPION!", "CLOSER TO TODAY"] },
-    { pal: "char",    bd: "rays",    art: t3,  war: ["BRIGHT IDEA!", "OLDER THAN YOU THINK"], now: ["NEW IDEA!", "FRESHER THAN YOU THINK"] },
-    { pal: "sky",     bd: "checker", art: t4,  war: ["TURN A PAGE", "THE WAR WAS CLOSER"],   now: ["NEW CHAPTER", "CLOSER TO TODAY"] },
-    { pal: "mint",    bd: "checker", art: t5,  war: ["RING RING!", "CLOSER TO WWII"],       now: ["NEW CALLER", "CLOSER TO TODAY"] },
-    { pal: "lilac",   bd: "stars",   art: t6,  war: ["IT'S A WRAP", "CLOSER TO WWII"],      now: ["ACTION!", "FRESHER THAN YOU THINK"] },
-    { pal: "lilac",   bd: "dots",    art: t7,  war: ["SNACK TIME!", "CLOSER TO WWII"],       now: ["NOW SHOWING", "CLOSER TO TODAY"] },
-    { pal: "olive",   bd: "stripes", art: t8,  war: ["GAME OVER!", "CLOSER TO WWII"],       now: ["PLAYER ONE", "CLOSER TO TODAY"] },
-    { pal: "sun",     bd: "rays",    art: t9,  war: ["SAVE IT!", "OLDER THAN IT FEELS"],    now: ["NEW GAME", "BARELY OLD AT ALL"] },
-    { pal: "red",     bd: "dots",    art: t10, war: ["SMILE!", "CLOSER TO THE WAR"],        now: ["SNAPSHOT", "CLOSER TO TODAY"] },
-    { pal: "char",    bd: "dots",    art: t11, war: ["LOADING...", "TIME FLIES, FRIEND"],   now: ["ONLINE", "CLOSER TO TODAY"] },
-    { pal: "navy",    bd: "rays",    art: t12, war: ["EXTRA!", "OLDER THAN YOU THINK"],     now: ["BREAKING!", "NOT THAT OLD"] },
-    { pal: "navy",    bd: "stars",   art: t13, war: ["TICK TOCK!", "CLOSER TO 1945"],       now: ["ON TIME", "CLOSER TO TODAY"] },
-    { pal: "char",    bd: "stars",   art: t14, war: ["BLAST OFF!", "CLOSER TO WWII"],       now: ["LIFTOFF!", "CLOSER TO TODAY"] },
-    { pal: "sun",     bd: "checker", art: t15, war: ["FLIP IT!", "THE WAR WAS CLOSER"],     now: ["NEW MODEL", "CLOSER TO TODAY"] },
-    { pal: "pink",    bd: "stripes", art: t16, war: ["DING!", "CLOSER TO V-J DAY"],         now: ["HOT TAKE", "FRESHER THAN YOU THINK"] },
-    { pal: "sky",     bd: "rays",    art: t17, war: ["ROAD TRIP!", "CLOSER TO WWII"],       now: ["NEW MODEL", "CLOSER TO TODAY"] },
-    { pal: "sky",     bd: "dots",    art: t18, war: ["TAKEOFF!", "CLOSER TO WWII"],         now: ["LANDED", "CLOSER TO TODAY"] },
-    { pal: "sun",     bd: "checker", art: t19, war: ["VERIFIED!", "CLOSER TO WWII"],        now: ["VERIFIED!", "CLOSER TO TODAY"] },
-    { pal: "mint",    bd: "dots",    art: t20, war: ["DO THE MATH", "CLOSER TO WWII"],      now: ["DO THE MATH", "CLOSER TO TODAY"] }
+  var STILLS = [
+    { t: 'Map of Europe and the Mediterranean', f: 'img/still-01.jpg' },
+    { t: 'Map of the Pacific with arrows showing a wartime advance', f: 'img/still-02.jpg' }
   ];
-
-
-  // ---- in-the-war posters (1941 to V-J Day) and the out-of-range poster
-  var FLASH = "#f4d35e", FIRE = "#ef6a3a";
-  function burst(cx, cy, r, color, n) {
-    var o = "";
-    for (var i = 0; i < n; i++) {
-      var a = i * 2 * Math.PI / n + 0.2, c = Math.cos(a), d = Math.sin(a);
-      o += ln("M" + (cx + c * r * 0.3).toFixed(1) + " " + (cy + d * r * 0.3).toFixed(1) + " L" + (cx + c * r).toFixed(1) + " " + (cy + d * r).toFixed(1), color, 5);
-      o += '<circle cx="' + (cx + c * (r + 8)).toFixed(1) + '" cy="' + (cy + d * (r + 8)).toFixed(1) + '" r="4" fill="' + color + '"/>';
-    }
-    return o + '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + color + '"/>';
-  }
-  function puff(cx, cy, r) {
-    var k = ' fill="#14160f" opacity="0.88"';
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + k + '/>' +
-           '<circle cx="' + (cx - r * 0.9) + '" cy="' + (cy + r * 0.3) + '" r="' + (r * 0.7) + '"' + k + '/>' +
-           '<circle cx="' + (cx + r * 0.9) + '" cy="' + (cy + r * 0.2) + '" r="' + (r * 0.75) + '"' + k + '/>' +
-           '<circle cx="' + cx + '" cy="' + (cy + r * 0.1) + '" r="' + (r * 0.45) + '" fill="' + FIRE + '"/>' +
-           '<circle cx="' + cx + '" cy="' + (cy + r * 0.1) + '" r="' + (r * 0.2) + '" fill="' + FLASH + '"/>';
-  }
-  function plane(x, y, sc, fill, rot) {
-    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + sc + ')" stroke="' + INK + '" stroke-width="' + (3.2 / sc).toFixed(1) + '" stroke-linejoin="round">' +
-      '<polygon points="-58,10 -7,-8 7,-8 58,10 58,22 -58,22" fill="' + fill + '"/>' +
-      '<polygon points="-20,38 -4,30 4,30 20,38 20,45 -20,45" fill="' + fill + '"/>' +
-      '<ellipse cx="0" cy="12" rx="8" ry="40" fill="' + fill + '"/>' +
-      '<circle cx="-30" cy="13" r="6" fill="' + INK + '"/><circle cx="30" cy="13" r="6" fill="' + INK + '"/></g>';
-  }
-  function w1() { // fireworks over a skyline
-    var o = burst(86, 150, 52, FIRE, 12) + burst(214, 126, 46, FLASH, 12) + burst(150, 226, 36, CREAM, 10);
-    [[0, 292, 34], [30, 262, 30], [58, 284, 26], [82, 246, 34], [112, 278, 28], [138, 254, 36], [170, 286, 26], [194, 258, 30], [222, 280, 26], [246, 244, 34], [276, 272, 30]].forEach(function (q, i) {
-      o += '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + (342 - q[1]) + '" fill="#14160f"/>' +
-           '<rect x="' + (q[0] + 6) + '" y="' + (q[1] + 10) + '" width="6" height="7" fill="' + (i % 2 ? FLASH : CREAM) + '"/>' +
-           '<rect x="' + (q[0] + q[2] - 12) + '" y="' + (q[1] + 24) + '" width="6" height="7" fill="' + (i % 2 ? CREAM : FLASH) + '"/>';
-    });
-    return o;
-  }
-  function w2() { // searchlights, flak and a bomber
-    return puff(84, 142, 20) + puff(222, 184, 24) + puff(62, 238, 15) + puff(240, 112, 14) +
-      '<path d="M70 336 L132 222 M236 336 L176 222" stroke="' + FLASH + '" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/>' +
-      plane(154, 160, 0.95, CREAM, 0);
-  }
-  function w3() { // bomber formation
-    var pos = [[150, 112], [98, 160], [202, 160], [46, 208], [254, 208]], o = "";
-    pos.forEach(function (q) { o += '<path d="M' + q[0] + ' ' + (q[1] + 34) + ' L' + q[0] + ' ' + (q[1] + 150) + '" stroke="' + CREAM + '" stroke-width="7" opacity="0.75" stroke-linecap="round"/>'; });
-    pos.forEach(function (q) { o += plane(q[0], q[1], 0.72, "#4a5230", 0); });
-    return o;
-  }
-  function w4() { // battleship firing
-    var o = burst(66, 142, 40, FIRE, 10) +
-      '<rect y="276" width="300" height="70" fill="#14263f"/>' +
-      '<path d="M0 292 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#3b5f8f" stroke-width="3" fill="none"/>' +
-      '<path d="M0 314 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#3b5f8f" stroke-width="3" fill="none"/>' +
-      '<circle cx="190" cy="176" r="13" fill="' + CREAM + '" opacity="0.6"/><circle cx="204" cy="156" r="17" fill="' + CREAM + '" opacity="0.5"/><circle cx="224" cy="134" r="20" fill="' + CREAM + '" opacity="0.4"/>' +
-      '<path d="M30 250 L270 250 L246 284 L56 284 Z"' + sk("#2a2e20", 4) + '/>' +
-      '<rect x="70" y="236" width="140" height="14"' + sk("#4a5230", 3) + '/>' +
-      '<rect x="118" y="190" width="36" height="46"' + sk("#4a5230", 3) + '/><rect x="112" y="178" width="48" height="14"' + sk("#2a2e20", 3) + '/>' +
-      ln("M136 178 V148", INK, 4) + '<rect x="170" y="204" width="22" height="32"' + sk("#2a2e20", 3) + '/>' +
-      '<rect x="206" y="222" width="38" height="14" rx="4"' + sk("#4a5230", 3) + '/><rect x="74" y="224" width="32" height="12" rx="4"' + sk("#4a5230", 3) + '/>' +
-      ln("M244 226 L284 214", INK, 7) + ln("M244 233 L286 225", INK, 7) + ln("M74 228 L42 220", INK, 7) +
-      '<g fill="' + FLASH + '" stroke="' + INK + '" stroke-width="3">' + star(290, 220, 24) + '</g><g fill="' + FIRE + '">' + star(290, 220, 11) + '</g>';
-    return o;
-  }
-  function chute(x, y, sc) {
-    var o = '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">';
-    [[-42, -4], [-14, -2], [14, 2], [42, 4]].forEach(function (q) { o += ln("M" + q[0] + " 0 L" + q[1] + " 72", INK, 2); });
-    o += '<path d="M-44 0 Q-44 -52 0 -52 Q44 -52 44 0 Q29 -10 22 0 Q11 -10 0 0 Q-11 -10 -22 0 Q-29 -10 -44 0 Z"' + sk(CREAM, 3) + '/>' +
-      ln("M0 -52 L0 -2", INK, 2) + ln("M-22 -49 L-22 -4", INK, 2) + ln("M22 -49 L22 -4", INK, 2) +
-      '<circle cx="0" cy="77" r="7"' + sk(SKIN, 2) + '/><path d="M-8 76 Q0 62 8 76 Z"' + sk("#4a5230", 2) + '/>' +
-      '<rect x="-8" y="83" width="16" height="22" rx="4"' + sk("#4a5230", 2) + '/>' +
-      ln("M-4 104 L-6 124", INK, 5) + ln("M4 104 L6 124", INK, 5) + '</g>';
-    return o;
-  }
-  function w5() { // paratroopers
-    return puff(42, 258, 14) + puff(264, 268, 16) + chute(84, 124, 0.95) + chute(218, 112, 0.8) + chute(152, 204, 0.8);
-  }
-  function wOut(p) { // out-of-range stamp over a shouting sergeant
-    return serg("arms", "shout")(p) +
-      '<g transform="rotate(-10 150 298)"><rect x="30" y="272" width="240" height="52" fill="' + CREAM + '" stroke="' + RED + '" stroke-width="6"/>' + tx(150, 312, 34, RED, "BEFORE 1941") + '</g>';
-  }
-  var WSCENES = [
-    { pal: "navy",    bd: "stars",  art: w1, top: "BOOM!",        bottom: "IN THE WAR, SOLDIER" },
-    { pal: "char",    bd: "search", art: w2, top: "FLAK ATTACK!", bottom: "YOU'RE IN IT NOW" },
-    { pal: "mustard", bd: "rays",   art: w3, top: "SQUADRON!",    bottom: "WELCOME TO THE WAR" },
-    { pal: "navy",    bd: "rays",   art: w4, top: "ALL HANDS!",   bottom: "THE WAR IS ON!" },
-    { pal: "red",     bd: "rays",   art: w5, top: "JUMP!",        bottom: "DROP INTO THE WAR" }
-  ];
-  var OUT_SCENE = { pal: "red", bd: "stripes", art: wOut, top: "HALT!", bottom: "NOT IN MY TIMELINE" };
-  var lastW = -1;
-  function warPosterSVG() {
+  var lastStill = -1;
+  function stillPoster() {
     var i;
-    do { i = Math.floor(Math.random() * WSCENES.length); } while (i === lastW && WSCENES.length > 1);
-    lastW = i;
-    return buildScene(WSCENES[i]);
+    do { i = Math.floor(Math.random() * STILLS.length); } while (i === lastStill && STILLS.length > 1);
+    lastStill = i;
+    var p = STILLS[i];
+    QUIP = 'We have mapped your birth to the war years. Someone born on V-J Day is ' + vjAge() + ' now.';
+    CREDIT_TXT = 'Still image from Why We Fight: Prelude to War (U.S. War Department, 1943), National Archives.'; CREDIT = 'Still image from <i>Why We Fight: Prelude to War</i> (U.S. War Department, 1943), National Archives.';
+    return '<svg class="poster" viewBox="0 0 300 400" role="img" aria-label="' + p.t + ', from a 1943 U.S. Army film"><image href="' + p.f + '" x="0" y="0" width="300" height="400" preserveAspectRatio="xMidYMid slice"/></svg>';
   }
-
-  var lastT = -1;
-  function thingPosterSVG(closerToWar) {
+  var MODERN = [{"t": "Public library computer lab", "w": 900, "h": 603, "q": "History is on the shelves behind you.", "c": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-20483.", "f": "img/now-01.jpg"}, {"t": "NASA virtual reality workstation, 1992", "w": 900, "h": 901, "q": "They were simulating the future. You were born into it.", "c": "Wade Sisler, NASA Ames Research Center, ARC-1992-AC94-0326-11.", "f": "img/now-02.jpg"}, {"t": "A U.S. soldier plays video games at a combat outpost in Iraq, 2007", "w": 900, "h": 1220, "q": "Born closer to this one than to that one.", "c": "Robert Taylor, Defense Imagery Management Operations Center, 070712-N-9500T-179, via DVIDS.", "f": "img/now-03.jpg"}, {"t": "A hand holds an iPhone running the U.S. Navy's recruiting app, 2010", "w": 900, "h": 1260, "q": "The recruiting poster fits in your hand now.", "c": "Petty Officer 2nd Class Michael Bryan Lavender, U.S. Navy, 100812-N-1120L-001, via DVIDS.", "f": "img/now-04.jpg"}, {"t": "A driverless car and a Cybertruck on Rodeo Drive, Beverly Hills", "w": 900, "h": 675, "q": "Your century drives itself.", "c": "Photograph by College Towns, Rodeo Drive, Beverly Hills.", "f": "img/now-05.jpg"}, {"t": "A four-legged walking robot indoors", "w": 900, "h": 743, "q": "The dogs are robots now.", "c": "Photograph by College Towns.", "f": "img/now-06.jpg"}, {"t": "An Xbox 360 console and controller", "w": 860, "h": 1147, "q": "Yes, this still counts as modern.", "c": "Photograph by College Towns.", "f": "img/now-07.jpg"}];
+  var lastModern = -1;
+  var BEFORE = [{"t": "The Saturday Evening Post cover, Easter 1920", "w": 900, "h": 1273, "q": "Before the crash.", "c": "The Saturday Evening Post, April 3, 1920.", "f": "img/pre-01.jpg"}, {"t": "The Saturday Evening Post cover, September 1920", "w": 412, "h": 566, "q": "Before zip codes.", "c": "The Saturday Evening Post, September 25, 1920.", "f": "img/pre-02.jpg"}, {"t": "A WPA work program laborer during the Depression", "w": 900, "h": 717, "q": "Before the war, there was the work program.", "c": "Works Projects Administration, National Archives, 69-N-19626.", "f": "img/pre-03.jpg"}, {"t": "Women enrolling at a suffrage table", "w": 600, "h": 411, "q": "Before the vote.", "c": "Women suffragettes enrolling, 1917. National Archives, 165-WW-(600A)1.", "f": "img/pre-04.jpg"}, {"t": "Civilian Conservation Corps trucks on a mountain road", "w": 900, "h": 441, "q": "Before the draft, there was the Corps.", "c": "U.S. Forest Service, National Archives, 95-GP-0382.", "f": "img/pre-05.jpg"}];
+  var lastBefore = -1;
+  function beforePoster() {
     var i;
-    do { i = Math.floor(Math.random() * TSCENES.length); } while (i === lastT && TSCENES.length > 1);
-    lastT = i;
-    var s = TSCENES[i], c = closerToWar ? s.war : s.now;
-    return buildScene({ pal: s.pal, bd: s.bd, art: s.art, top: c[0], bottom: c[1] });
+    do { i = Math.floor(Math.random() * BEFORE.length); } while (i === lastBefore && BEFORE.length > 1);
+    lastBefore = i;
+    var p = BEFORE[i], h = Math.round(300 * p.h / p.w);
+    QUIP = p.q; CREDIT_TXT = p.c; CREDIT = esc(p.c);
+    return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + '"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
   }
-
-  var lastScene = -1;
-  function posterSVG() {
+  function modernPoster() {
     var i;
-    do { i = Math.floor(Math.random() * SCENES.length); } while (i === lastScene && SCENES.length > 1);
-    lastScene = i;
-    return buildScene(SCENES[i]);
+    do { i = Math.floor(Math.random() * MODERN.length); } while (i === lastModern && MODERN.length > 1);
+    lastModern = i;
+    var p = MODERN[i], h = Math.round(300 * p.h / p.w);
+    QUIP = p.q; CREDIT_TXT = p.c; CREDIT = esc(p.c);
+    return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + '"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
   }
+  function warPosterSVG() { return stillPoster(); }
+
+  function thingPosterSVG(closerToWar) { return closerToWar ? photoPoster() : modernPoster(); }
+
+  function posterSVG() { return photoPoster(); }
 
   function render(birthMs, prec) {
     var r = judge(birthMs, now);
@@ -1213,32 +411,36 @@ figure { margin: 0; }
       '</div>';
     var html;
     if (r.inWar) {
+      var artW = keepSvg(warPosterSVG());
       html =
-        '<figure class="poster-wrap">' + keepSvg(warPosterSVG()) +
-        '<figcaption>Original illustration in the style of 1940s posters. Reload for a new one.</figcaption></figure>' +
         '<div class="verdict"><span class="stamp">During the war years</span>' +
-        '<h2>During the war years.</h2><p>' + pick(WQUIPS) + '</p>' + math + SHARE_BTN + '</div>';
+        '<h2>During the war years.</h2>' +
+        '<p>' + QUIP + '</p>' +
+        '<figure class="poster-wrap">' + artW + '</figure>' +
+        '<p class="credit">' + CREDIT + '</p>' + math + SHARE_BTN + '</div>';
     } else if (r.closerToWar) {
-      var q = QUIPS[Math.floor(Math.random() * QUIPS.length)];
+      var artP = keepSvg(posterSVG());
       html =
-        '<figure class="poster-wrap">' + keepSvg(posterSVG()) +
-        '<figcaption>Original illustration in the style of 1940s posters. Reload for a new one.</figcaption></figure>' +
         '<div class="verdict"><span class="stamp">Closer to the war</span>' +
-        '<h2>Officially old.</h2><p>' + q + '</p><p>Only young at heart.</p>' + math + SHARE_BTN + '</div>';
+        '<h2>Closer to 1945 than to today.</h2>' +
+        '<p>' + esc(QUIP) + '</p>' +
+        '<figure class="poster-wrap">' + artP + '</figure>' +
+        '<p class="credit">' + CREDIT + '</p>' + math + SHARE_BTN + '</div>';
     } else {
-      var yq = YQUIPS[Math.floor(Math.random() * YQUIPS.length)];
+      var artM = keepSvg(modernPoster());
       html =
-        '<figure class="poster-wrap">' + keepSvg(youngPosterSVG()) +
-        '<figcaption>Original illustration. Reload for a new one.</figcaption></figure>' +
         '<div class="verdict"><span class="stamp young">Closer to today</span>' +
-        '<h2>Still young.</h2>' +
-        '<p>' + yq + '</p>' + math + SHARE_BTN + '</div>';
+        '<h2>Closer to today than to 1945.</h2>' +
+        '<p>' + QUIP + '</p>' +
+        '<figure class="poster-wrap">' + artM + '</figure>' +
+        '<p class="credit">' + CREDIT + '</p>' + math + SHARE_BTN + '</div>';
     }
     last = {
       war: r.closerToWar,
       stamp: r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today",
-      head: r.inWar ? "During the war years." : r.closerToWar ? "Officially old." : "Still young.",
-      sub: r.inWar ? "Born in " + new Date(birthMs).getUTCFullYear() + ", during WWII." : "Born in " + new Date(birthMs).getUTCFullYear() + ", closer to " + (r.closerToWar ? "the end of WWII than to today." : "today than to the end of WWII."),
+      head: r.inWar ? "During the war years." : r.closerToWar ? "Closer to 1945 than to today." : "Closer to today than to 1945.",
+      sub: QUIP,
+      credit: CREDIT_TXT,
       dist: distLine(r),
       cta: "Check yours:"
     };
@@ -1282,16 +484,11 @@ figure { margin: 0; }
     if (d.getMonth() < 8 || (d.getMonth() === 8 && d.getDate() < 2)) a--;
     return a;
   }
-  var WQUIPS = [
-    "Born between 1941 and V-J Day. Someone born on V-J Day is " + vjAge() + " now."
-  ];
-  var WAR_IN_HEADS = ["During the war years."];
-  var WAR_HEADS = ["Plot twist.", "Brace yourself.", "Time flies."];
-  var NOW_HEADS = ["Not that old.", "Still fresh.", "Relax, it is modern."];
+
 
   function renderThing(ms, name, prec) {
     var r = judge(ms, now), year = new Date(ms).getUTCFullYear();
-    var headTxt = r.inWar ? pick(WAR_IN_HEADS) : r.closerToWar ? pick(WAR_HEADS) : pick(NOW_HEADS);
+    var headTxt = r.inWar ? "During the war years." : r.closerToWar ? "Closer to 1945 than to today." : "Closer to today than to 1945.";
     var subject = name ? "<b>" + esc(name) + "</b> (" + year + ")" : "That date";
     var used = fmtDate(ms) + (prec === "year" ? " (year only, so we used July 1)" : prec === "month" ? " (month only, so we used the 15th)" : "");
     var math =
@@ -1300,17 +497,19 @@ figure { margin: 0; }
       '<span>Distance to V-J Day (2 Sep 1945): <b>' + yrs(r.daysToWar) + ' yrs</b> (' + (r.beforeWar ? "before" : "after") + ')</span>' +
       '<span>Distance to today: <b>' + yrs(r.daysToNow) + ' yrs</b></span>' +
       '</div>';
+    var artT = keepSvg(r.inWar ? warPosterSVG() : thingPosterSVG(r.closerToWar));
     var html =
-      '<figure class="poster-wrap">' + keepSvg(r.inWar ? warPosterSVG() : thingPosterSVG(r.closerToWar)) +
-      '<figcaption>Original illustration. Reload for a new one.</figcaption></figure>' +
       '<div class="verdict"><span class="stamp' + (r.closerToWar ? '' : ' young') + '">' + (r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today") + '</span>' +
       '<h2>' + headTxt + '</h2>' +
-      '<p>' + (r.inWar ? subject + ' happened between 1941 and V-J Day. V-J Day was ' + vjAge() + ' years ago.' : subject + ' is closer to ' + (r.closerToWar ? 'the end of WWII than to today.' : 'today than to the end of WWII. Enjoy this time while it lasts.')) + '</p>' + math + SHARE_BTN + '</div>';
+      '<p>' + subject + (r.inWar ? ' falls inside the war years.' : r.closerToWar ? ' is closer to 1945 than to today.' : ' is closer to today than to 1945.') + '</p>' +
+      '<figure class="poster-wrap">' + artT + '</figure>' +
+      '<p class="credit">' + CREDIT + '</p>' + math + SHARE_BTN + '</div>';
     last = {
       war: r.closerToWar,
       stamp: r.inWar ? "During the war years" : r.closerToWar ? "Closer to the war" : "Closer to today",
       head: headTxt,
-      sub: r.inWar ? (name ? name + " (" + year + ")" : "That date") + " happened during WWII." : (name ? name + " (" + year + ")" : "That date") + " is closer to " + (r.closerToWar ? "the end of WWII than to today." : "today than to the end of WWII."),
+      credit: CREDIT_TXT,
+      sub: (name ? name + " (" + year + ")" : "That date") + (r.inWar ? " falls inside the war years." : r.closerToWar ? " is closer to 1945 than to today." : " is closer to today than to 1945."),
       dist: distLine(r),
       cta: "Check yours:"
     };
@@ -1356,13 +555,16 @@ figure { margin: 0; }
 
   function renderOut(who) {
     var msg = who === "person"
-      ? "Born before 1941? This counter starts in 1941. Pick a later date."
-      : "This counter starts in 1941. Pick a later date.";
+      ? "This counter measures from 1941. Pick a later date."
+      : "This counter measures from 1941. Pick a later date.";
+    var artB = beforePoster();
     $("result").innerHTML =
-      '<figure class="poster-wrap">' + buildScene(OUT_SCENE) +
-      '<figcaption>Original illustration. Try a date from 1941 on.</figcaption></figure>' +
       '<div class="verdict"><span class="stamp">Out of range</span>' +
-      '<h2>Before my records begin.</h2><p>' + msg + '</p></div>';
+      '<h2>Before 1941.</h2>' +
+      '<p>' + QUIP + '</p>' +
+      '<figure class="poster-wrap">' + artB + '</figure>' +
+      '<p class="credit">' + CREDIT + '</p>' +
+      '<p>' + msg + '</p></div>';
     last = null;
     $("you").hidden = true;
   }
@@ -1410,6 +612,19 @@ figure { margin: 0; }
     if (!h || window.location.protocol === "file:" || /claude|anthropic|localhost|^127\./i.test(h)) return "CollegeTowns.org";
     return h + window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
   }
+  function inlineRefs(svgStr) {
+    var m = /href="(img\/[^"]+)"/.exec(svgStr);
+    if (!m) return Promise.resolve(svgStr);
+    return fetch(m[1]).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (res, rej) {
+        var fr = new FileReader();
+        fr.onload = function () { res(fr.result); };
+        fr.onerror = rej;
+        fr.readAsDataURL(b);
+      });
+    }).then(function (d) { return svgStr.replace(m[1], d); });
+  }
+
   function loadImg(src) {
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = src; });
   }
@@ -1436,46 +651,66 @@ figure { margin: 0; }
     var fonts = (document.fonts && document.fonts.load)
       ? Promise.all([document.fonts.load('700 56px "Stardos Stencil"'), document.fonts.load('500 36px "Barlow Condensed"'), document.fonts.load('600 24px "IBM Plex Mono"')]).catch(function () {})
       : Promise.resolve();
+    var W = 1080, PAD = 64, maxW = W - PAD * 2;
+    var vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(lastSvg);
+    var vw = vb ? parseFloat(vb[1]) : 300, vh = vb ? parseFloat(vb[2]) : 400;
+    var sc = Math.min(maxW / vw, 820 / vh);
+    var pw = Math.round(vw * sc), ph = Math.round(vh * sc);
+    var px = Math.round((W - pw) / 2), py = 196;
     var svg = lastSvg
-      .replace(/<svg /, '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" ')
+      .replace(/<svg /, '<svg xmlns="http://www.w3.org/2000/svg" width="' + (pw * 2) + '" height="' + (ph * 2) + '" ')
       .replace(/font-family:var\(--font-display\)/g, "font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:700");
-    var imgP = loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+    var imgP = inlineRefs(svg).then(function (t) {
+      return loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(t));
+    });
     return Promise.all([imgP, fonts]).then(function (parts) {
-      var img = parts[0], W = 1080, H = 1350;
+      var img = parts[0];
+      var mg = document.createElement("canvas").getContext("2d");
+      mg.font = "500 38px " + BODY;
+      var lines = wrapLines(mg, last.sub, maxW).slice(0, 3);
+      mg.font = "500 20px " + MONO;
+      var cred = last.credit ? wrapLines(mg, last.credit, maxW).slice(0, 2) : [];
+      var yStamp = py + ph + 76;
+      var yHead = yStamp + 84;
+      var ySub = yHead + 54;
+      var yCred = ySub + lines.length * 44 + 8;
+      var yDist = yCred + cred.length * 26 + 14;
+      var yUrl = yDist + 58;
+      var yFoot = yUrl + 30;
+      var H = yFoot + 56;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       var g = cv.getContext("2d");
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(28, 28, W - 56, H - 56);
       g.textBaseline = "alphabetic"; g.textAlign = "left";
       g.fillStyle = INKC;
-      fitFont(g, "CLOSER TO WORLD WAR II?", 700, DISPLAY, 64, W - 128);
-      g.fillText("CLOSER TO WORLD WAR II?", 64, 122);
+      fitFont(g, "CLOSER TO WORLD WAR II?", 700, DISPLAY, 64, maxW);
+      g.fillText("CLOSER TO WORLD WAR II?", PAD, 122);
       g.fillStyle = MUTED; g.font = "600 24px " + MONO;
-      g.fillText("A COUNTER BY COLLEGE TOWNS", 64, 164);
-      var pw = 570, ph = 760, px = (W - pw) / 2, py = 190;
+      g.fillText("A COUNTER BY COLLEGE TOWNS", PAD, 164);
       g.drawImage(img, px, py, pw, ph);
       g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(px, py, pw, ph);
       var accent = last.war ? "#b3261e" : "#4a5230";
       g.save();
-      g.translate(64, 1012); g.rotate(-0.035);
+      g.translate(PAD, yStamp); g.rotate(-0.035);
       g.font = "700 34px " + DISPLAY;
       var stampText = last.stamp.toUpperCase(), sw = g.measureText(stampText).width;
       g.strokeStyle = accent; g.lineWidth = 4; g.strokeRect(-12, -36, sw + 24, 50);
       g.fillStyle = accent; g.fillText(stampText, 0, 0);
       g.restore();
-      var head = last.head.toUpperCase();
       g.fillStyle = INKC;
-      fitFont(g, head, 700, DISPLAY, 76, W - 128);
-      g.fillText(head, 64, 1094);
+      fitFont(g, last.head.toUpperCase(), 700, DISPLAY, 76, maxW);
+      g.fillText(last.head.toUpperCase(), PAD, yHead);
       g.fillStyle = INKC; g.font = "500 38px " + BODY;
-      var lines = wrapLines(g, last.sub, W - 128).slice(0, 2);
-      for (var i = 0; i < lines.length; i++) g.fillText(lines[i], 64, 1146 + i * 44);
-      g.fillStyle = MUTED; g.font = "600 24px " + MONO;
-      g.fillText(last.dist, 64, 1146 + lines.length * 44 + 14);
-      g.fillStyle = INKC; g.font = "600 28px " + MONO;
-      g.fillText(shareUrl(), 64, 1278);
+      for (var i = 0; i < lines.length; i++) g.fillText(lines[i], PAD, ySub + i * 44);
       g.fillStyle = MUTED; g.font = "500 20px " + MONO;
-      g.fillText("Part of the 1941 Project on CollegeTowns.org", 64, 1304);
+      for (var c = 0; c < cred.length; c++) g.fillText(cred[c], PAD, yCred + c * 26);
+      g.fillStyle = MUTED; g.font = "600 24px " + MONO;
+      g.fillText(last.dist, PAD, yDist);
+      g.fillStyle = INKC; g.font = "600 28px " + MONO;
+      g.fillText(shareUrl(), PAD, yUrl);
+      g.fillStyle = MUTED; g.font = "500 20px " + MONO;
+      g.fillText("Part of the 1941 Project on CollegeTowns.org", PAD, yFoot);
       return cv;
     });
   }
@@ -1542,7 +777,7 @@ figure { margin: 0; }
     }).then(function (o) {
       if (tok !== shareTok) return;
       var file = null;
-      try { file = new File([o.blob], "are-you-officially-old.png", { type: "image/png" }); } catch (e) {}
+      try { file = new File([o.blob], "closer-to-world-war-ii.png", { type: "image/png" }); } catch (e) {}
       fillOverlay(o.url, file);
     }).catch(function () {
       if (tok !== shareTok) return;
@@ -1570,5 +805,5 @@ figure { margin: 0; }
   updateMore();
 })();
 </script>
-
+</body>
 </html>
