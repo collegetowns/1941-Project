@@ -366,38 +366,15 @@ figure { margin: 0; }
     QUIP = QMAP[p.t] || ''; CREDIT_TXT = p.t + ', U.S. World War II poster (44-PA series), National Archives.'; CREDIT = esc(p.t) + ', U.S. World War II poster (44-PA series), National Archives.';
     return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + ', a U.S. World War II poster"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
   }
-  var STILLS = [
-    { t: 'Map of Europe and the Mediterranean', f: 'img/still-01.jpg' },
-    { t: 'Map of the Pacific with arrows showing a wartime advance', f: 'img/still-02.jpg' }
-  ];
+  var STILLS = [{"t": "Map of Europe and the Mediterranean, from a 1943 U.S. Army film", "w": 720, "h": 960, "q": "We have mapped your birth to the war years.", "c": "Still image from <i>Why We Fight: Prelude to War</i> (U.S. War Department, 1943), National Archives.", "f": "img/still-01.jpg", "ct": "Still image from Why We Fight: Prelude to War (U.S. War Department, 1943), National Archives."}, {"t": "Map of the Pacific with arrows showing a wartime advance, from a 1943 U.S. Army film", "w": 720, "h": 960, "q": "Your birth falls inside these arrows.", "c": "Still image from <i>Why We Fight: Prelude to War</i> (U.S. War Department, 1943), National Archives.", "f": "img/still-02.jpg", "ct": "Still image from Why We Fight: Prelude to War (U.S. War Department, 1943), National Archives."}, {"t": "Women welders in goggles at a wartime plant", "w": 900, "h": 720, "q": "The home front you were born into.", "c": "Women welders, National Archives, 208-AA-352V-04.", "f": "img/still-03.jpg"}, {"t": "A Chinese soldier guarding P-40 fighters with shark-mouth nose art", "w": 900, "h": 681, "q": "The war reached further than Europe.", "c": "Chinese soldier guarding P-40 fighters, National Archives, 208-AA-012X-21.", "f": "img/still-04.jpg"}, {"t": "Sailors servicing an aircraft engine", "w": 900, "h": 1197, "q": "Most of the war was maintenance.", "c": "U.S. Navy, National Archives, 080-G-475186.", "f": "img/still-05.jpg"}, {"t": "Landing craft heading for shore", "w": 900, "h": 1037, "q": "The war you were born into.", "c": "U.S. Coast Guard, National Archives, 026-G-3183.", "f": "img/still-06.jpg"}];
   var lastStill = -1;
   function stillPoster() {
     var i;
     do { i = Math.floor(Math.random() * STILLS.length); } while (i === lastStill && STILLS.length > 1);
     lastStill = i;
-    var p = STILLS[i];
-    QUIP = 'We have mapped your birth to the war years. Someone born on V-J Day is ' + vjAge() + ' now.';
-    CREDIT_TXT = 'Still image from Why We Fight: Prelude to War (U.S. War Department, 1943), National Archives.'; CREDIT = 'Still image from <i>Why We Fight: Prelude to War</i> (U.S. War Department, 1943), National Archives.';
-    return '<svg class="poster" viewBox="0 0 300 400" role="img" aria-label="' + p.t + ', from a 1943 U.S. Army film"><image href="' + p.f + '" x="0" y="0" width="300" height="400" preserveAspectRatio="xMidYMid slice"/></svg>';
-  }
-  var MODERN = [{"t": "Public library computer lab", "w": 900, "h": 603, "q": "History is on the shelves behind you.", "c": "Carol M. Highsmith, Library of Congress, LC-DIG-highsm-20483.", "f": "img/now-01.jpg"}, {"t": "NASA virtual reality workstation, 1992", "w": 900, "h": 901, "q": "They were simulating the future. You were born into it.", "c": "Wade Sisler, NASA Ames Research Center, ARC-1992-AC94-0326-11.", "f": "img/now-02.jpg"}, {"t": "A U.S. soldier plays video games at a combat outpost in Iraq, 2007", "w": 900, "h": 1220, "q": "Born closer to this one than to that one.", "c": "Robert Taylor, Defense Imagery Management Operations Center, 070712-N-9500T-179, via DVIDS.", "f": "img/now-03.jpg"}, {"t": "A hand holds an iPhone running the U.S. Navy's recruiting app, 2010", "w": 900, "h": 1260, "q": "The recruiting poster fits in your hand now.", "c": "Petty Officer 2nd Class Michael Bryan Lavender, U.S. Navy, 100812-N-1120L-001, via DVIDS.", "f": "img/now-04.jpg"}, {"t": "A driverless car and a Cybertruck on Rodeo Drive, Beverly Hills", "w": 900, "h": 675, "q": "Your century drives itself.", "c": "Photograph by College Towns, Rodeo Drive, Beverly Hills.", "f": "img/now-05.jpg"}, {"t": "A four-legged walking robot indoors", "w": 900, "h": 743, "q": "The dogs are robots now.", "c": "Photograph by College Towns.", "f": "img/now-06.jpg"}, {"t": "An Xbox 360 console and controller", "w": 860, "h": 1147, "q": "Yes, this still counts as modern.", "c": "Photograph by College Towns.", "f": "img/now-07.jpg"}];
-  var lastModern = -1;
-  var BEFORE = [{"t": "The Saturday Evening Post cover, Easter 1920", "w": 900, "h": 1273, "q": "Before the crash.", "c": "The Saturday Evening Post, April 3, 1920.", "f": "img/pre-01.jpg"}, {"t": "The Saturday Evening Post cover, September 1920", "w": 412, "h": 566, "q": "Before zip codes.", "c": "The Saturday Evening Post, September 25, 1920.", "f": "img/pre-02.jpg"}, {"t": "A WPA work program laborer during the Depression", "w": 900, "h": 709, "q": "Before the war, there was the work program.", "c": "Works Projects Administration, National Archives, 69-N-19626.", "f": "img/pre-03.jpg"}, {"t": "Women enrolling at a suffrage table", "w": 600, "h": 411, "q": "Before the vote.", "c": "Women suffragettes enrolling, 1917. National Archives, 165-WW-(600A)1.", "f": "img/pre-04.jpg"}, {"t": "Civilian Conservation Corps trucks on a mountain road", "w": 900, "h": 687, "q": "Before the draft, there was the Corps.", "c": "U.S. Forest Service, National Archives, 95-GP-0382.", "f": "img/pre-05.jpg"}];
-  var lastBefore = -1;
-  function beforePoster() {
-    var i;
-    do { i = Math.floor(Math.random() * BEFORE.length); } while (i === lastBefore && BEFORE.length > 1);
-    lastBefore = i;
-    var p = BEFORE[i], h = Math.round(300 * p.h / p.w);
-    QUIP = p.q; CREDIT_TXT = p.c; CREDIT = esc(p.c);
-    return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + '"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
-  }
-  function modernPoster() {
-    var i;
-    do { i = Math.floor(Math.random() * MODERN.length); } while (i === lastModern && MODERN.length > 1);
-    lastModern = i;
-    var p = MODERN[i], h = Math.round(300 * p.h / p.w);
-    QUIP = p.q; CREDIT_TXT = p.c; CREDIT = esc(p.c);
+    var p = STILLS[i], h = Math.round(300 * p.h / p.w);
+    QUIP = p.q + ' Someone born on V-J Day is ' + vjAge() + ' now.';
+    CREDIT = p.c; CREDIT_TXT = p.ct || p.c;
     return '<svg class="poster" viewBox="0 0 300 ' + h + '" role="img" aria-label="' + esc(p.t) + '"><image href="' + p.f + '" x="0" y="0" width="300" height="' + h + '"/></svg>';
   }
   function warPosterSVG() { return stillPoster(); }
