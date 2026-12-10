@@ -559,19 +559,27 @@ figure { margin: 0; }
     return t;
   }
 
-  function renderOut(who) {
-    var msg = who === "person"
-      ? "This counter measures from 1941. Pick a later date."
-      : "This counter measures from 1941. Pick a later date.";
-    var artB = beforePoster();
+  function renderOut(who, ms, label) {
+    var msg = "This counter measures from 1941. Pick a later date.";
+    var r = judge(ms, now), year = new Date(ms).getUTCFullYear();
+    var named = label ? esc(label) + " (" + year + ")" : "";
+    var artB = keepSvg(beforePoster());
     $("result").innerHTML =
       '<div class="verdict"><span class="stamp">Out of range</span>' +
       '<h2>Before 1941.</h2>' +
-      '<p>' + QUIP + '</p>' +
+      '<p>' + (named ? '<b>' + named + '</b> is before the war. ' : '') + QUIP + '</p>' +
       '<figure class="poster-wrap">' + artB + '</figure>' +
       '<p class="credit">' + CREDIT + '</p>' +
-      '<p>' + msg + '</p></div>';
-    last = null;
+      '<p>' + msg + '</p>' + SHARE_BTN + '</div>';
+    last = {
+      war: true,
+      stamp: "Out of range",
+      head: "Before 1941.",
+      sub: (label ? label + " (" + year + ") is before the war. " : "") + QUIP,
+      credit: CREDIT_TXT,
+      dist: distLine(r),
+      cta: "Check yours:"
+    };
     $("you").hidden = true;
   }
 
@@ -583,7 +591,7 @@ figure { margin: 0; }
       if (!pp) { err.textContent = "Enter a year (1975) or a full date (3/2/1975)."; return; }
       var bt = clampToday(pp, err, "That date is in the future. Enter your actual birth year or date.");
       if (bt === null) return;
-      if (bt < WAR_START) { renderOut("person"); return; }
+      if (bt < WAR_START) { renderOut("person", bt, ""); return; }
       render(bt, pp.prec);
       return;
     }
@@ -591,7 +599,7 @@ figure { margin: 0; }
     if (!parsed) { err.textContent = "Enter a year (1981), a month and year (8/1981), or a full date (8/1/1981)."; return; }
     var t = clampToday(parsed, err, "That date is in the future. Enter something that has already happened.");
     if (t === null) return;
-    if (t < WAR_START) { renderOut("thing"); return; }
+    if (t < WAR_START) { renderOut("thing", t, $("thing").value.trim()); return; }
     renderThing(t, $("thing").value.trim(), parsed.prec);
   }
 
